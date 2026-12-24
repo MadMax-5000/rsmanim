@@ -1,0 +1,17 @@
+[package]
+name = "crabim"
+version = "0.1.0"
+edition = "2021"
+rust-version = "1.82"
+description = "A fast, pure-Rust math animation engine inspired by Manim"
+license = "MIT"
+readme = "README.md"
+keywords = ["animation", "math", "manim", "vector-graphics", "video"]
+categories = ["graphics", "command-line-utilities", "mathematics"]
+
+[dependencies]
+tiny-skia = "0.12"
+
+[profile.release]
+lto = "thin"
+codegen-units = 1
