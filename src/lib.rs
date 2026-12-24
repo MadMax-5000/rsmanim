@@ -1,9 +1,9 @@
-//! # Crabim
+//! # rsmanim — Manim, rebuilt in Rust
 //!
 //! A fast, pure-Rust math animation engine inspired by
 //! [Manim Community Edition](https://github.com/ManimCommunity/manim).
 //!
-//! Crabim keeps Manim's mental model — mobjects made of cubic Bézier curves,
+//! rsmanim keeps Manim's mental model — mobjects made of cubic Bézier curves,
 //! animations such as `Create`, `FadeIn`, `Transform` and `Rotate`, and a
 //! `Scene` you `play` them in — and replaces the Python runtime with a single
 //! native library. Frames are rasterized by [`tiny_skia`] and encoded to MP4
@@ -11,7 +11,7 @@
 //! or Pango.
 //!
 //! ```
-//! use crabim::*;
+//! use rsmanim::*;
 //!
 //! let mut scene = Scene::new();
 //! let circle = scene.add(Circle::new(1.5).fill(PINK, 0.5));

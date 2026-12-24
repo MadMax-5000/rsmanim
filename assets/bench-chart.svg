@@ -1,0 +1,71 @@
+<svg width="1200" height="640" viewBox="0 0 1200 640" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Render wall time: rsmanim vs Manim">
+<rect x="1" y="1" width="1198" height="638" rx="16" fill="#0d1117" stroke="#21262d" stroke-width="2"/>
+<text x="26" y="34" font-family="Segoe UI, -apple-system, BlinkMacSystemFont, Helvetica, Arial, sans-serif" font-weight="700" font-size="20" fill="#e6edf3">Render wall time — lower is better</text>
+<rect x="848" y="17" width="14" height="14" rx="3" fill="#ff5a1f"/>
+<text x="868" y="29" font-family="Segoe UI, -apple-system, BlinkMacSystemFont, Helvetica, Arial, sans-serif" font-size="14" fill="#8b949e">rsmanim (Rust)</text>
+<rect x="992" y="17" width="14" height="14" rx="3" fill="#58c4dd"/>
+<text x="1012" y="29" font-family="Segoe UI, -apple-system, BlinkMacSystemFont, Helvetica, Arial, sans-serif" font-size="14" fill="#8b949e">Manim (Python)</text>
+<text x="26" y="68" font-family="Cascadia Mono, Consolas, Menlo, monospace" font-size="13.5" fill="#8b949e" letter-spacing="0.5">LOW · 854×480 @ 15 FPS</text>
+<text x="26" y="101" font-family="Segoe UI, -apple-system, BlinkMacSystemFont, Helvetica, Arial, sans-serif" font-size="15" font-weight="600" fill="#e6edf3">hello</text>
+<rect x="172.0" y="90.0" width="31.5" height="11" rx="3" fill="#ff5a1f"/>
+<rect x="172.0" y="105.0" width="234.4" height="11" rx="3" fill="#58c4dd"/>
+<text x="1044" y="101" font-family="Cascadia Mono, Consolas, Menlo, monospace" font-size="12.5" fill="#8b949e">0.57s / 4.23s</text>
+<text x="1044" y="116" font-family="Cascadia Mono, Consolas, Menlo, monospace" font-size="12.5" font-weight="700" fill="#ff5a1f">7.45× faster</text>
+<text x="26" y="141" font-family="Segoe UI, -apple-system, BlinkMacSystemFont, Helvetica, Arial, sans-serif" font-size="15" font-weight="600" fill="#e6edf3">graph</text>
+<rect x="172.0" y="130.0" width="26.9" height="11" rx="3" fill="#ff5a1f"/>
+<rect x="172.0" y="145.0" width="263.3" height="11" rx="3" fill="#58c4dd"/>
+<text x="1044" y="141" font-family="Cascadia Mono, Consolas, Menlo, monospace" font-size="12.5" fill="#8b949e">0.48s / 4.75s</text>
+<text x="1044" y="156" font-family="Cascadia Mono, Consolas, Menlo, monospace" font-size="12.5" font-weight="700" fill="#ff5a1f">9.81× faster</text>
+<text x="26" y="181" font-family="Segoe UI, -apple-system, BlinkMacSystemFont, Helvetica, Arial, sans-serif" font-size="15" font-weight="600" fill="#e6edf3">orbit</text>
+<rect x="172.0" y="170.0" width="28.2" height="11" rx="3" fill="#ff5a1f"/>
+<rect x="172.0" y="185.0" width="220.6" height="11" rx="3" fill="#58c4dd"/>
+<text x="1044" y="181" font-family="Cascadia Mono, Consolas, Menlo, monospace" font-size="12.5" fill="#8b949e">0.51s / 3.98s</text>
+<text x="1044" y="196" font-family="Cascadia Mono, Consolas, Menlo, monospace" font-size="12.5" font-weight="700" fill="#ff5a1f">7.83× faster</text>
+<text x="26" y="221" font-family="Segoe UI, -apple-system, BlinkMacSystemFont, Helvetica, Arial, sans-serif" font-size="15" font-weight="600" fill="#e6edf3">square_to_circle</text>
+<rect x="172.0" y="210.0" width="28.5" height="11" rx="3" fill="#ff5a1f"/>
+<rect x="172.0" y="225.0" width="238.1" height="11" rx="3" fill="#58c4dd"/>
+<text x="1044" y="221" font-family="Cascadia Mono, Consolas, Menlo, monospace" font-size="12.5" fill="#8b949e">0.51s / 4.30s</text>
+<text x="1044" y="236" font-family="Cascadia Mono, Consolas, Menlo, monospace" font-size="12.5" font-weight="700" fill="#ff5a1f">8.35× faster</text>
+<text x="26" y="258" font-family="Cascadia Mono, Consolas, Menlo, monospace" font-size="13.5" fill="#8b949e" letter-spacing="0.5">MEDIUM · 1280×720 @ 30 FPS</text>
+<text x="26" y="291" font-family="Segoe UI, -apple-system, BlinkMacSystemFont, Helvetica, Arial, sans-serif" font-size="15" font-weight="600" fill="#e6edf3">hello</text>
+<rect x="172.0" y="280.0" width="74.7" height="11" rx="3" fill="#ff5a1f"/>
+<rect x="172.0" y="295.0" width="415.6" height="11" rx="3" fill="#58c4dd"/>
+<text x="1044" y="291" font-family="Cascadia Mono, Consolas, Menlo, monospace" font-size="12.5" fill="#8b949e">1.35s / 7.50s</text>
+<text x="1044" y="306" font-family="Cascadia Mono, Consolas, Menlo, monospace" font-size="12.5" font-weight="700" fill="#ff5a1f">5.57× faster</text>
+<text x="26" y="331" font-family="Segoe UI, -apple-system, BlinkMacSystemFont, Helvetica, Arial, sans-serif" font-size="15" font-weight="600" fill="#e6edf3">graph</text>
+<rect x="172.0" y="320.0" width="57.7" height="11" rx="3" fill="#ff5a1f"/>
+<rect x="172.0" y="335.0" width="321.2" height="11" rx="3" fill="#58c4dd"/>
+<text x="1044" y="331" font-family="Cascadia Mono, Consolas, Menlo, monospace" font-size="12.5" fill="#8b949e">1.04s / 5.80s</text>
+<text x="1044" y="346" font-family="Cascadia Mono, Consolas, Menlo, monospace" font-size="12.5" font-weight="700" fill="#ff5a1f">5.56× faster</text>
+<text x="26" y="371" font-family="Segoe UI, -apple-system, BlinkMacSystemFont, Helvetica, Arial, sans-serif" font-size="15" font-weight="600" fill="#e6edf3">orbit</text>
+<rect x="172.0" y="360.0" width="60.2" height="11" rx="3" fill="#ff5a1f"/>
+<rect x="172.0" y="375.0" width="323.6" height="11" rx="3" fill="#58c4dd"/>
+<text x="1044" y="371" font-family="Cascadia Mono, Consolas, Menlo, monospace" font-size="12.5" fill="#8b949e">1.09s / 5.84s</text>
+<text x="1044" y="386" font-family="Cascadia Mono, Consolas, Menlo, monospace" font-size="12.5" font-weight="700" fill="#ff5a1f">5.37× faster</text>
+<text x="26" y="411" font-family="Segoe UI, -apple-system, BlinkMacSystemFont, Helvetica, Arial, sans-serif" font-size="15" font-weight="600" fill="#e6edf3">square_to_circle</text>
+<rect x="172.0" y="400.0" width="60.2" height="11" rx="3" fill="#ff5a1f"/>
+<rect x="172.0" y="415.0" width="287.4" height="11" rx="3" fill="#58c4dd"/>
+<text x="1044" y="411" font-family="Cascadia Mono, Consolas, Menlo, monospace" font-size="12.5" fill="#8b949e">1.09s / 5.19s</text>
+<text x="1044" y="426" font-family="Cascadia Mono, Consolas, Menlo, monospace" font-size="12.5" font-weight="700" fill="#ff5a1f">4.77× faster</text>
+<text x="26" y="448" font-family="Cascadia Mono, Consolas, Menlo, monospace" font-size="13.5" fill="#8b949e" letter-spacing="0.5">HIGH · 1920×1080 @ 60 FPS</text>
+<text x="26" y="481" font-family="Segoe UI, -apple-system, BlinkMacSystemFont, Helvetica, Arial, sans-serif" font-size="15" font-weight="600" fill="#e6edf3">hello</text>
+<rect x="172.0" y="470.0" width="248.2" height="11" rx="3" fill="#ff5a1f"/>
+<rect x="172.0" y="485.0" width="860.0" height="11" rx="3" fill="#58c4dd"/>
+<text x="1044" y="481" font-family="Cascadia Mono, Consolas, Menlo, monospace" font-size="12.5" fill="#8b949e">4.48s / 15.52s</text>
+<text x="1044" y="496" font-family="Cascadia Mono, Consolas, Menlo, monospace" font-size="12.5" font-weight="700" fill="#ff5a1f">3.47× faster</text>
+<text x="26" y="521" font-family="Segoe UI, -apple-system, BlinkMacSystemFont, Helvetica, Arial, sans-serif" font-size="15" font-weight="600" fill="#e6edf3">graph</text>
+<rect x="172.0" y="510.0" width="183.5" height="11" rx="3" fill="#ff5a1f"/>
+<rect x="172.0" y="525.0" width="667.1" height="11" rx="3" fill="#58c4dd"/>
+<text x="1044" y="521" font-family="Cascadia Mono, Consolas, Menlo, monospace" font-size="12.5" fill="#8b949e">3.31s / 12.04s</text>
+<text x="1044" y="536" font-family="Cascadia Mono, Consolas, Menlo, monospace" font-size="12.5" font-weight="700" fill="#ff5a1f">3.64× faster</text>
+<text x="26" y="561" font-family="Segoe UI, -apple-system, BlinkMacSystemFont, Helvetica, Arial, sans-serif" font-size="15" font-weight="600" fill="#e6edf3">orbit</text>
+<rect x="172.0" y="550.0" width="186.1" height="11" rx="3" fill="#ff5a1f"/>
+<rect x="172.0" y="565.0" width="692.0" height="11" rx="3" fill="#58c4dd"/>
+<text x="1044" y="561" font-family="Cascadia Mono, Consolas, Menlo, monospace" font-size="12.5" fill="#8b949e">3.36s / 12.49s</text>
+<text x="1044" y="576" font-family="Cascadia Mono, Consolas, Menlo, monospace" font-size="12.5" font-weight="700" fill="#ff5a1f">3.72× faster</text>
+<text x="26" y="601" font-family="Segoe UI, -apple-system, BlinkMacSystemFont, Helvetica, Arial, sans-serif" font-size="15" font-weight="600" fill="#e6edf3">square_to_circle</text>
+<rect x="172.0" y="590.0" width="151.8" height="11" rx="3" fill="#ff5a1f"/>
+<rect x="172.0" y="605.0" width="654.9" height="11" rx="3" fill="#58c4dd"/>
+<text x="1044" y="601" font-family="Cascadia Mono, Consolas, Menlo, monospace" font-size="12.5" fill="#8b949e">2.74s / 11.82s</text>
+<text x="1044" y="616" font-family="Cascadia Mono, Consolas, Menlo, monospace" font-size="12.5" font-weight="700" fill="#ff5a1f">4.31× faster</text>
+</svg>

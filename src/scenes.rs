@@ -1,4 +1,4 @@
-//! Built-in demo scenes, used by the CLI (`crabim render <name>`) and great
+//! Built-in demo scenes, used by the CLI (`rsmanim render <name>`) and great
 //! starting points for your own scenes.
 
 use std::f64::consts::TAU;

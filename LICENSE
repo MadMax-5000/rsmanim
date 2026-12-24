@@ -1,6 +1,6 @@
 MIT License
 
-Copyright (c) 2026 Crabim contributors
+Copyright (c) 2026 rsmanim contributors
 
 Permission is hereby granted, free of charge, to any person obtaining a copy
 of this software and associated documentation files (the "Software"), to deal
@@ -22,7 +22,7 @@ SOFTWARE.
 
 ---
 
-Crabim is an independent Rust reimplementation of the ideas and API surface of
+rsmanim is an independent Rust reimplementation of the ideas and API surface of
 Manim Community Edition (https://github.com/ManimCommunity/manim), which is
 also MIT licensed and Copyright (c) The Manim Community Developers and
 Grant Sanderson. It contains no code from Manim; the color palette values and

@@ -1,4 +1,8 @@
 /target
 /out
+/benchmarks/.venv
+/benchmarks/*.log
+__pycache__/
 *.png
 !docs/*.png
+!assets/*.png

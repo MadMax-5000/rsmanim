@@ -1,9 +1,9 @@
 [package]
-name = "crabim"
+name = "rsmanim"
 version = "0.1.0"
 edition = "2021"
 rust-version = "1.82"
-description = "A fast, pure-Rust math animation engine inspired by Manim"
+description = "Manim, rebuilt in Rust: a fast, pure-Rust math animation engine"
 license = "MIT"
 readme = "README.md"
 keywords = ["animation", "math", "manim", "vector-graphics", "video"]

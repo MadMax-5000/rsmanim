@@ -1,18 +1,18 @@
-//! `crabim` command line: render a built-in scene to MP4 or PNG frames.
+//! `rsmanim` command line: render a built-in scene to MP4 or PNG frames.
 
 use std::path::PathBuf;
 use std::process::ExitCode;
 use std::time::Instant;
 
-use crabim::{scenes, Quality, RenderConfig};
+use rsmanim::{scenes, Quality, RenderConfig};
 
 const HELP: &str = "\
-crabim - Manim's ideas in pure Rust
+rsmanim - Manim, rebuilt in Rust
 
 USAGE:
-    crabim list
-    crabim render <scene> [OPTIONS]
-    crabim --help | --version
+    rsmanim list
+    rsmanim render <scene> [OPTIONS]
+    rsmanim --help | --version
 
 OPTIONS (render):
     -q, --quality <low|medium|high>   Resolution and frame rate preset [default: medium]
@@ -28,9 +28,9 @@ QUALITY PRESETS:
     high    1920x1080 @ 60 fps
 
 EXAMPLES:
-    crabim render hello
-    crabim render graph -q high
-    crabim render orbit --frames out/orbit-frames --last-frame out/orbit.png
+    rsmanim render hello
+    rsmanim render graph -q high
+    rsmanim render orbit --frames out/orbit-frames --last-frame out/orbit.png
     cargo run --example square_to_circle
 ";
 
@@ -56,7 +56,7 @@ fn run(args: &[String]) -> Result<(), String> {
             Ok(())
         }
         "-V" | "--version" => {
-            println!("crabim {}", crabim::VERSION);
+            println!("rsmanim {}", rsmanim::VERSION);
             Ok(())
         }
         "list" => {
@@ -135,7 +135,7 @@ fn parse_render_args(args: &[String]) -> Result<Option<RenderArgs>, String> {
     }
 
     let Some(scene) = scene else {
-        return Err("`render` needs a scene name; run `crabim list` to see them".to_string());
+        return Err("`render` needs a scene name; run `rsmanim list` to see them".to_string());
     };
     Ok(Some(RenderArgs {
         scene,
@@ -203,7 +203,7 @@ fn render_command(args: &[String]) -> Result<(), String> {
     Ok(())
 }
 
-fn report(scene: &str, summary: &crabim::RenderSummary, target: &str, elapsed_secs: f64) {
+fn report(scene: &str, summary: &rsmanim::RenderSummary, target: &str, elapsed_secs: f64) {
     println!(
         "{scene}: {}x{} @ {} fps, {} frames, {:.2}s -> {target} ({elapsed_secs:.2}s)",
         summary.width, summary.height, summary.fps, summary.frames, summary.seconds

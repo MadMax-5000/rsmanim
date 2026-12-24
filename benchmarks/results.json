@@ -1,0 +1,640 @@
+{
+  "environment": {
+    "platform": "Windows-11-10.0.26300-SP0",
+    "processor": "Intel64 Family 6 Model 126 Stepping 5, GenuineIntel",
+    "cpu_count": 4,
+    "cpu_count_logical": 8,
+    "ram_gb": 15.8,
+    "python": "3.12.10",
+    "rsmanim_binary_mb": 0.71,
+    "manim_venv_mb": 305.5,
+    "manim_version": "0.22.1",
+    "venv_distributions": 34,
+    "distributions": 34
+  },
+  "startup": {
+    "rsmanim_version": {
+      "seconds_median": 0.017045399989001453,
+      "runs": 7,
+      "output": "rsmanim 0.1.0"
+    },
+    "manim_version": {
+      "seconds_median": 2.2508228000078816,
+      "runs": 7,
+      "output": "Manim Community v0.22.1"
+    },
+    "python_import_manim": {
+      "seconds_median": 2.323167199996533,
+      "runs": 5,
+      "output": ""
+    }
+  },
+  "renders": {
+    "hello": {
+      "low": {
+        "rsmanim": {
+          "seconds": [
+            0.56803470000159,
+            0.5435257000062848,
+            0.6671097000071313
+          ],
+          "seconds_median": 0.56803470000159,
+          "peak_rss_mb": [
+            183.86328125,
+            182.3515625,
+            182.80859375
+          ],
+          "peak_rss_mb_median": 182.80859375,
+          "self_rss_mb_median": 6.69140625,
+          "output_bytes": [
+            75241,
+            75241,
+            75241
+          ],
+          "output_kb_median": 73.5,
+          "frames": 93,
+          "fps": 163.72239231113818
+        },
+        "manim": {
+          "seconds": [
+            4.229751100006979,
+            4.232307900005253,
+            4.19383150000067
+          ],
+          "seconds_median": 4.229751100006979,
+          "peak_rss_mb": [
+            169.25,
+            169.44140625,
+            168.7890625
+          ],
+          "peak_rss_mb_median": 169.25,
+          "self_rss_mb_median": 4.36328125,
+          "output_bytes": [
+            66960,
+            66960,
+            66960
+          ],
+          "output_kb_median": 65.4,
+          "frames": 93,
+          "fps": 21.987109359661034
+        },
+        "speedup": 7.446289988965709
+      },
+      "medium": {
+        "rsmanim": {
+          "seconds": [
+            1.334191699992516,
+            1.456865000000107,
+            1.347479200005182
+          ],
+          "seconds_median": 1.347479200005182,
+          "peak_rss_mb": [
+            365.04296875,
+            363.6171875,
+            367.93359375
+          ],
+          "peak_rss_mb_median": 365.04296875,
+          "self_rss_mb_median": 8.65625,
+          "output_bytes": [
+            139238,
+            139238,
+            139238
+          ],
+          "output_kb_median": 136.0,
+          "frames": 186,
+          "fps": 138.03552589107474
+        },
+        "manim": {
+          "seconds": [
+            7.4515264999936335,
+            7.49927060000482,
+            7.528672800006461
+          ],
+          "seconds_median": 7.49927060000482,
+          "peak_rss_mb": [
+            286.1640625,
+            290.96484375,
+            291.5234375
+          ],
+          "peak_rss_mb_median": 290.96484375,
+          "self_rss_mb_median": 4.26953125,
+          "output_bytes": [
+            126941,
+            126941,
+            126941
+          ],
+          "output_kb_median": 124.0,
+          "frames": 186,
+          "fps": 24.802412117237168
+        },
+        "speedup": 5.5654073175867795
+      },
+      "high": {
+        "rsmanim": {
+          "seconds": [
+            4.360475299996324,
+            5.686664200009545,
+            4.478957500003162
+          ],
+          "seconds_median": 4.478957500003162,
+          "peak_rss_mb": [
+            760.11328125,
+            765.109375,
+            765.578125
+          ],
+          "peak_rss_mb_median": 765.109375,
+          "self_rss_mb_median": 13.06640625,
+          "output_bytes": [
+            270788,
+            270788,
+            270788
+          ],
+          "output_kb_median": 264.4,
+          "frames": 372,
+          "fps": 83.055041267915
+        },
+        "manim": {
+          "seconds": [
+            15.277228499995545,
+            17.685481299995445,
+            15.519591600008425
+          ],
+          "seconds_median": 15.519591600008425,
+          "peak_rss_mb": [
+            563.79296875,
+            563.84765625,
+            563.9921875
+          ],
+          "peak_rss_mb_median": 563.84765625,
+          "self_rss_mb_median": 4.26953125,
+          "output_bytes": [
+            245656,
+            245656,
+            245656
+          ],
+          "output_kb_median": 239.9,
+          "frames": 372,
+          "fps": 23.969702914076557
+        },
+        "speedup": 3.465000862365287
+      }
+    },
+    "graph": {
+      "low": {
+        "rsmanim": {
+          "seconds": [
+            0.4655598999961512,
+            0.5517496000102255,
+            0.4845818999892799
+          ],
+          "seconds_median": 0.4845818999892799,
+          "peak_rss_mb": [
+            169.47265625,
+            162.2578125,
+            161.421875
+          ],
+          "peak_rss_mb_median": 162.2578125,
+          "self_rss_mb_median": 10.609375,
+          "output_bytes": [
+            17530,
+            17530,
+            17530
+          ],
+          "output_kb_median": 17.1,
+          "frames": 74,
+          "fps": 152.70896416402894
+        },
+        "manim": {
+          "seconds": [
+            4.350086499995086,
+            4.870747199995094,
+            4.752317199992831
+          ],
+          "seconds_median": 4.752317199992831,
+          "peak_rss_mb": [
+            169.56640625,
+            169.6171875,
+            168.765625
+          ],
+          "peak_rss_mb_median": 169.56640625,
+          "self_rss_mb_median": 4.265625,
+          "output_bytes": [
+            40036,
+            40036,
+            40036
+          ],
+          "output_kb_median": 39.1,
+          "frames": 74,
+          "fps": 15.571351171616161
+        },
+        "speedup": 9.807046445808156
+      },
+      "medium": {
+        "rsmanim": {
+          "seconds": [
+            0.9653450999903725,
+            1.0792265999916708,
+            1.0421368999959668
+          ],
+          "seconds_median": 1.0421368999959668,
+          "peak_rss_mb": [
+            313.1484375,
+            310.8828125,
+            323.234375
+          ],
+          "peak_rss_mb_median": 313.1484375,
+          "self_rss_mb_median": 12.59765625,
+          "output_bytes": [
+            31411,
+            31411,
+            31411
+          ],
+          "output_kb_median": 30.7,
+          "frames": 147,
+          "fps": 141.05632379063528
+        },
+        "manim": {
+          "seconds": [
+            5.7635018000000855,
+            6.352911499998299,
+            5.7960887999943225
+          ],
+          "seconds_median": 5.7960887999943225,
+          "peak_rss_mb": [
+            290.29296875,
+            288.9296875,
+            285.796875
+          ],
+          "peak_rss_mb_median": 288.9296875,
+          "self_rss_mb_median": 4.26953125,
+          "output_bytes": [
+            66819,
+            66819,
+            66819
+          ],
+          "output_kb_median": 65.3,
+          "frames": 147,
+          "fps": 25.36193027272874
+        },
+        "speedup": 5.561734547559686
+      },
+      "high": {
+        "rsmanim": {
+          "seconds": [
+            3.3115835999924457,
+            3.2400531000021147,
+            3.356396899995161
+          ],
+          "seconds_median": 3.3115835999924457,
+          "peak_rss_mb": [
+            631.5703125,
+            651.19921875,
+            647.1875
+          ],
+          "peak_rss_mb_median": 647.1875,
+          "self_rss_mb_median": 17.05078125,
+          "output_bytes": [
+            81837,
+            81837,
+            81837
+          ],
+          "output_kb_median": 79.9,
+          "frames": 294,
+          "fps": 88.77927768475199
+        },
+        "manim": {
+          "seconds": [
+            12.038400899997214,
+            11.198888500002795,
+            13.693082099998719
+          ],
+          "seconds_median": 12.038400899997214,
+          "peak_rss_mb": [
+            572.81640625,
+            572.7734375,
+            572.33203125
+          ],
+          "peak_rss_mb_median": 572.7734375,
+          "self_rss_mb_median": 4.26953125,
+          "output_bytes": [
+            115328,
+            115328,
+            115328
+          ],
+          "output_kb_median": 112.6,
+          "frames": 294,
+          "fps": 24.421848253954398
+        },
+        "speedup": 3.635239919664017
+      }
+    },
+    "orbit": {
+      "low": {
+        "rsmanim": {
+          "seconds": [
+            0.4635901000001468,
+            0.5086532999994233,
+            0.5624806999985594
+          ],
+          "seconds_median": 0.5086532999994233,
+          "peak_rss_mb": [
+            167.36328125,
+            167.2734375,
+            168.8671875
+          ],
+          "peak_rss_mb_median": 167.36328125,
+          "self_rss_mb_median": 6.93359375,
+          "output_bytes": [
+            40179,
+            40179,
+            40179
+          ],
+          "output_kb_median": 39.2,
+          "frames": 72,
+          "fps": 141.55024650401683
+        },
+        "manim": {
+          "seconds": [
+            3.9305327000038233,
+            4.000315600002068,
+            3.9805982999969274
+          ],
+          "seconds_median": 3.9805982999969274,
+          "peak_rss_mb": [
+            198.6015625,
+            199.0625,
+            198.8671875
+          ],
+          "peak_rss_mb_median": 198.8671875,
+          "self_rss_mb_median": 4.2734375,
+          "output_bytes": [
+            44871,
+            44871,
+            44871
+          ],
+          "output_kb_median": 43.8,
+          "frames": 72,
+          "fps": 18.08773319328795
+        },
+        "speedup": 7.825759313861603
+      },
+      "medium": {
+        "rsmanim": {
+          "seconds": [
+            1.0528092000022298,
+            1.0872546999889892,
+            1.1040100999962306
+          ],
+          "seconds_median": 1.0872546999889892,
+          "peak_rss_mb": [
+            328.984375,
+            340.5703125,
+            327.27734375
+          ],
+          "peak_rss_mb_median": 328.984375,
+          "self_rss_mb_median": 8.875,
+          "output_bytes": [
+            73187,
+            73187,
+            73187
+          ],
+          "output_kb_median": 71.5,
+          "frames": 144,
+          "fps": 132.44366752469162
+        },
+        "manim": {
+          "seconds": [
+            5.838827400002629,
+            5.745670999996946,
+            8.820608199996059
+          ],
+          "seconds_median": 5.838827400002629,
+          "peak_rss_mb": [
+            326.875,
+            327.56640625,
+            327.3046875
+          ],
+          "peak_rss_mb_median": 327.3046875,
+          "self_rss_mb_median": 4.28515625,
+          "output_bytes": [
+            82465,
+            82465,
+            82465
+          ],
+          "output_kb_median": 80.5,
+          "frames": 144,
+          "fps": 24.662486169729075
+        },
+        "speedup": 5.370248020138942
+      },
+      "high": {
+        "rsmanim": {
+          "seconds": [
+            3.258432799993898,
+            3.484270800006925,
+            3.357688499992946
+          ],
+          "seconds_median": 3.357688499992946,
+          "peak_rss_mb": [
+            688.31640625,
+            699.984375,
+            700.234375
+          ],
+          "peak_rss_mb_median": 699.984375,
+          "self_rss_mb_median": 13.296875,
+          "output_bytes": [
+            159431,
+            159431,
+            159431
+          ],
+          "output_kb_median": 155.7,
+          "frames": 288,
+          "fps": 85.7732931451518
+        },
+        "manim": {
+          "seconds": [
+            12.488575099996524,
+            12.947899000006146,
+            11.599484599995776
+          ],
+          "seconds_median": 12.488575099996524,
+          "peak_rss_mb": [
+            573.890625,
+            574.203125,
+            574.125
+          ],
+          "peak_rss_mb_median": 574.125,
+          "self_rss_mb_median": 4.26953125,
+          "output_bytes": [
+            164835,
+            164835,
+            164835
+          ],
+          "output_kb_median": 161.0,
+          "frames": 288,
+          "fps": 23.06107764048119
+        },
+        "speedup": 3.7193965729765464
+      }
+    },
+    "square_to_circle": {
+      "low": {
+        "rsmanim": {
+          "seconds": [
+            0.4763498999964213,
+            0.5147837999975309,
+            0.5903209999960382
+          ],
+          "seconds_median": 0.5147837999975309,
+          "peak_rss_mb": [
+            158.46484375,
+            154.8984375,
+            157.984375
+          ],
+          "peak_rss_mb_median": 157.984375,
+          "self_rss_mb_median": 6.4375,
+          "output_bytes": [
+            49873,
+            49873,
+            49873
+          ],
+          "output_kb_median": 48.7,
+          "frames": 52,
+          "fps": 101.01327975015805
+        },
+        "manim": {
+          "seconds": [
+            3.7722466999985045,
+            5.61645449999196,
+            4.296734899995499
+          ],
+          "seconds_median": 4.296734899995499,
+          "peak_rss_mb": [
+            167.046875,
+            167.26953125,
+            167.26171875
+          ],
+          "peak_rss_mb_median": 167.26171875,
+          "self_rss_mb_median": 4.28515625,
+          "output_bytes": [
+            38404,
+            38404,
+            38404
+          ],
+          "output_kb_median": 37.5,
+          "frames": 52,
+          "fps": 12.102212775578607
+        },
+        "speedup": 8.346678547413706
+      },
+      "medium": {
+        "rsmanim": {
+          "seconds": [
+            0.9578073999873595,
+            1.0878511000046274,
+            1.0864577000029385
+          ],
+          "seconds_median": 1.0864577000029385,
+          "peak_rss_mb": [
+            323.8046875,
+            322.25390625,
+            322.234375
+          ],
+          "peak_rss_mb_median": 322.25390625,
+          "self_rss_mb_median": 8.40234375,
+          "output_bytes": [
+            93170,
+            93170,
+            93170
+          ],
+          "output_kb_median": 91.0,
+          "frames": 105,
+          "fps": 96.6443516390155
+        },
+        "manim": {
+          "seconds": [
+            5.129048299990245,
+            5.186790100007784,
+            5.894601299994974
+          ],
+          "seconds_median": 5.186790100007784,
+          "peak_rss_mb": [
+            283.74609375,
+            283.9296875,
+            284.00390625
+          ],
+          "peak_rss_mb_median": 283.9296875,
+          "self_rss_mb_median": 4.28125,
+          "output_bytes": [
+            68370,
+            68370,
+            68370
+          ],
+          "output_kb_median": 66.8,
+          "frames": 105,
+          "fps": 20.24373417382794
+        },
+        "speedup": 4.774037774313491
+      },
+      "high": {
+        "rsmanim": {
+          "seconds": [
+            2.7395886999875074,
+            2.696867699996801,
+            5.6825430000026245
+          ],
+          "seconds_median": 2.7395886999875074,
+          "peak_rss_mb": [
+            673.74609375,
+            672.81640625,
+            678.00390625
+          ],
+          "peak_rss_mb_median": 673.74609375,
+          "self_rss_mb_median": 12.80859375,
+          "output_bytes": [
+            170944,
+            170944,
+            170944
+          ],
+          "output_kb_median": 166.9,
+          "frames": 210,
+          "fps": 76.65384223586467
+        },
+        "manim": {
+          "seconds": [
+            12.40515599999344,
+            11.817726799999946,
+            11.099681799998507
+          ],
+          "seconds_median": 11.817726799999946,
+          "peak_rss_mb": [
+            564.63671875,
+            564.30859375,
+            564.55078125
+          ],
+          "peak_rss_mb_median": 564.55078125,
+          "self_rss_mb_median": 4.26953125,
+          "output_bytes": [
+            139134,
+            139134,
+            139134
+          ],
+          "output_kb_median": 135.9,
+          "frames": 210,
+          "fps": 17.769914938294306
+        },
+        "speedup": 4.313686503398789
+      }
+    }
+  },
+  "runs": 3,
+  "summary": {
+    "cells": 12,
+    "speedup_min": 3.465000862365287,
+    "speedup_median": 5.4659912838493145,
+    "speedup_max": 9.807046445808156,
+    "geomean_speedup": 5.499272886279985,
+    "memory_ratio_median": 0.9038398969229626,
+    "memory_ratio_core_median": 33.60273895774147
+  }
+}

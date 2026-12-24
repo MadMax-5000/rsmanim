@@ -3,7 +3,7 @@
 
 use std::f64::consts::TAU;
 
-use crabim::*;
+use rsmanim::*;
 
 fn small_config() -> RenderConfig {
     RenderConfig::new(160, 90, 30)

@@ -1,8 +1,8 @@
-# Migration plan: Manim (Python) → Crabim (Rust)
+# Migration plan: Manim (Python) → rsmanim (Rust)
 
 This document records how [rust-anything](https://github.com/erkamyaman/rust-anything) v6.4.0
 analyzed the upstream [Manim Community Edition](https://github.com/ManimCommunity/manim) checkout
-(`v0.22.1`: 201 Python files, 62,566 lines) and how Crabim follows that plan.
+(`v0.22.1`: 201 Python files, 62,566 lines) and how rsmanim follows that plan.
 
 Commands run on 2026-12-24 from the `ManimCommunity/manim` repository root:
 
@@ -38,7 +38,7 @@ scene graph of NumPy point arrays drawn through Cairo/OpenGL, so there is no bri
 recording before a renderer exists. The tool itself defers every candidate unit here (0 recommended
 first ports) and recommends resolving the blockers or isolating them behind data-only interfaces.
 
-Crabim therefore applies the plan the way the verdict suggests: a clean-room architectural port of
+rsmanim therefore applies the plan the way the verdict suggests: a clean-room architectural port of
 the data-only core, in dependency order.
 
 1. **Math kernel** (`manim/utils/bezier.py`, `rate_functions.py`, `space_ops.py`, `color/`) has no
@@ -53,7 +53,7 @@ the data-only core, in dependency order.
 
 ## Port status by Manim module
 
-| Manim source | Crabim module | Status | Notes |
+| Manim source | rsmanim module | Status | Notes |
 | --- | --- | --- | --- |
 | `manim/utils/bezier.py` | `src/bezier.rs` | **ported** (core) | `cubic_at`, `split_cubic`, `partial_cubic`, `partial_path_points`; no `bezier_remap` or smoothing helpers |
 | `manim/utils/rate_functions.py` | `src/rate.rs` | **ported** (core) | 11 easing functions including the default `smooth`; no `lingering`, `wiggle`, `exponential_decay` |
@@ -75,7 +75,7 @@ the data-only core, in dependency order.
   integration tests and 1 doctest — all passing.
 - `cargo clippy --all-targets`: clean.
 - **Not** verified with rust-anything `record`/`diff`/`gate`: those compare a bridged function
-  against a recording of the Python original. Crabim's renderer replaces Cairo rather than calling
+  against a recording of the Python original. rsmanim's renderer replaces Cairo rather than calling
   it, and the core types are not JSON-bridgeable (point buffers, styles). The step that *would*
   fit the gate is bridging the pure math kernels (`bezier`, `rate_functions`, small `space_ops`
   helpers) through PyO3 and recording them; that is on the roadmap and is not claimed here.

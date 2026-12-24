@@ -1,0 +1,81 @@
+<!doctype html>
+<html>
+<head>
+<meta charset="utf-8">
+<style>
+  html, body { margin: 0; padding: 0; width: 1600px; height: 420px; background: #0b0f14; overflow: hidden; }
+  .wrap { position: relative; width: 1600px; height: 420px; background: #0b0f14; overflow: hidden; }
+  svg.deco { position: absolute; inset: 0; }
+  .mark { position: absolute; left: 76px; top: 58px; width: 304px; height: 304px; }
+  .text { position: absolute; left: 436px; top: 74px; color: #f5f8fb; }
+  .word {
+    font-family: "Bahnschrift", "Segoe UI", "Arial", sans-serif;
+    font-weight: 700; font-size: 156px; line-height: 0.95; letter-spacing: -4px;
+  }
+  .word .rs { color: #ff5a1f; }
+  .word .manim { color: #f5f8fb; }
+  .tag {
+    margin-top: 14px;
+    font-family: "Segoe UI", "Bahnschrift", sans-serif;
+    font-weight: 600; font-size: 42px; letter-spacing: 0.2px; color: #c9d6e3;
+  }
+  .pills { margin-top: 30px; display: flex; gap: 14px; }
+  .pill {
+    font-family: "Cascadia Mono", "Consolas", monospace;
+    font-size: 21px; line-height: 1; padding: 12px 18px 13px;
+    border-radius: 999px; border: 2px solid #263241;
+    color: #9fb3c6; background: #111823;
+  }
+  .pill.hot { color: #ff8a5c; border-color: #ff5a1f; background: #1d1410; }
+  .pill.blue { color: #8fdcf0; border-color: #2f7f94; background: #0f1c22; }
+  .pill.gold { color: #f3dd92; border-color: #8a7736; background: #1b1810; }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <!-- flat decorative shapes only: solid strokes / fills, no gradients -->
+  <svg class="deco" width="1600" height="420" viewBox="0 0 1600 420" xmlns="http://www.w3.org/2000/svg">
+    <path d="M 0 398 C 300 330 520 452 900 404 C 1140 374 1330 330 1600 366" fill="none" stroke="#1b2733" stroke-width="6" stroke-linecap="round"/>
+    <path d="M 1010 348 C 1080 236 1184 236 1254 348" fill="none" stroke="#58c4dd" stroke-opacity="0.55" stroke-width="6" stroke-linecap="round"/>
+    <circle cx="1408" cy="170" r="58" fill="none" stroke="#58c4dd" stroke-opacity="0.5" stroke-width="8"/>
+    <path d="M 1468 330 L 1512 248 L 1556 330 Z" fill="none" stroke="#f7d96f" stroke-opacity="0.6" stroke-width="8" stroke-linejoin="round"/>
+    <circle cx="1090" cy="92" r="11" fill="#ff5a1f" fill-opacity="0.85"/>
+    <rect x="1326" y="318" width="36" height="36" rx="6" fill="#58c4dd" fill-opacity="0.35" transform="rotate(18 1344 336)"/>
+  </svg>
+
+  <!-- logo mark (same flat art as logo.html) -->
+  <svg class="mark" viewBox="0 0 512 512" xmlns="http://www.w3.org/2000/svg">
+    <rect width="512" height="512" rx="108" fill="#0f141b"/>
+    <rect x="5" y="5" width="502" height="502" rx="104" fill="none" stroke="#1f2a38" stroke-width="6"/>
+    <circle cx="86" cy="412" r="15" fill="#58c4dd"/>
+    <path d="M 424 366 L 450 414 L 398 414 Z" fill="#f7d96f" stroke="#f7d96f" stroke-width="10" stroke-linejoin="round"/>
+    <g stroke="#ff5a1f" stroke-width="20" stroke-linecap="round" fill="none">
+      <path d="M 168 334 L 112 354"/><path d="M 166 364 L 120 396"/><path d="M 184 392 L 146 428"/>
+      <path d="M 344 334 L 400 354"/><path d="M 346 364 L 392 396"/><path d="M 328 392 L 366 428"/>
+    </g>
+    <g stroke="#ff5a1f" stroke-width="26" stroke-linecap="round" fill="none">
+      <path d="M 196 224 L 142 150"/><path d="M 316 224 L 370 150"/>
+    </g>
+    <g stroke="#ff5a1f" stroke-width="26" stroke-linecap="round" fill="none">
+      <path d="M 142 150 Q 112 132 82 106"/><path d="M 142 150 Q 128 106 120 70"/>
+      <path d="M 370 150 Q 400 132 430 106"/><path d="M 370 150 Q 384 106 392 70"/>
+    </g>
+    <circle cx="256" cy="286" r="102" fill="#ff5a1f"/>
+    <circle cx="220" cy="256" r="24" fill="#ffffff"/><circle cx="292" cy="256" r="24" fill="#ffffff"/>
+    <circle cx="226" cy="250" r="11" fill="#0f141b"/><circle cx="298" cy="250" r="11" fill="#0f141b"/>
+    <path d="M 224 314 Q 256 336 288 314" fill="none" stroke="#0f141b" stroke-width="11" stroke-linecap="round"/>
+  </svg>
+
+  <div class="text">
+    <div class="word"><span class="rs">rs</span><span class="manim">manim</span></div>
+    <div class="tag">Manim, rebuilt in Rust</div>
+    <div class="pills">
+      <span class="pill hot">pure Rust</span>
+      <span class="pill blue">no Python · no Cairo</span>
+      <span class="pill gold">MP4 + PNG</span>
+      <span class="pill">tiny-skia rasterizer</span>
+    </div>
+  </div>
+</div>
+</body>
+</html>

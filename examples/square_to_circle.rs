@@ -1,10 +1,10 @@
-//! The SquareToCircle scene from Manim's README, written against Crabim.
+//! The SquareToCircle scene from Manim's README, written against rsmanim.
 //!
 //! Run with `cargo run --release --example square_to_circle`.
 
 use std::f64::consts::TAU;
 
-use crabim::*;
+use rsmanim::*;
 
 fn main() -> Result<(), Box<dyn std::error::Error>> {
     let mut scene = Scene::new();

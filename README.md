@@ -1,68 +1,222 @@
-<div align="center">
+# [![rsmanim — Manim, rebuilt in Rust](assets/readme-banner.png)](assets/readme-banner.png)
 
-# Crabim 🦀
+[**Benchmark**](#benchmark) · [**vs Manim**](#manim-vs-rsmanim) · [**Quick start**](#quick-start) · [**Built-in scenes**](#built-in-scenes) · [**API**](#write-your-own-scene) · [**Build**](#build) · [**Roadmap**](#roadmap) · [**License**](#license)
 
-**Manim's ideas, native Rust speed.**
+Manim-style math animations from a single native binary — no Python, NumPy, Cairo, Pango or LaTeX runtime.
 
-A fast, pure-Rust math animation engine inspired by
-[Manim Community Edition](https://github.com/ManimCommunity/manim).
-Cubic-Bézier mobjects, Manim's animation semantics and easing curves, a scene
-timeline, and a pure-Rust rasterizer — in one binary, with no Python, NumPy,
-Cairo, Pango or LaTeX runtime.
+**rsmanim** is a pure-Rust reimplementation of the core of
+[Manim Community Edition](https://github.com/ManimCommunity/manim): cubic-Bézier mobjects, Manim's
+animation semantics and easing curves, a scene timeline, and a pure-Rust rasterizer with MP4/PNG
+output. One ~0.7 MB executable, one dependency.
 
-[![License: MIT](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE)
-[![Rust: 1.82+](https://img.shields.io/badge/rust-1.82%2B-orange.svg)](#quick-start)
-[![Pure Rust](https://img.shields.io/badge/dependencies-tiny--skia%20only-brightgreen.svg)](#how-it-works)
+> **Status: early (v0.1).** A working, tested foundation for the core of Manim — not a complete
+> replacement yet. Text/LaTeX, SVG, 3D and updaters are on the [roadmap](#roadmap).
 
-<img src="docs/preview-graph.png" width="720" alt="Crabim rendering sine and parabola plots on Manim-style axes">
+## Benchmark
 
-<sub><code>crabim render graph</code> — axes, ticks and two function plots, rendered to 1280×720 H.264</sub>
+[![rsmanim benchmark summary card](assets/bench-summary.svg)](#benchmark)
 
-</div>
+[![Render wall time: rsmanim vs Manim](assets/bench-chart.svg)](#benchmark)
 
----
+Measured on **Windows 11**, **Intel Core i5-1035G1** (4 cores / 8 threads), 15.8 GB RAM, against
+**Manim Community v0.22.1** (Python 3.12.10) — median of **3 timed runs** per cell. Both tools
+rendered the same four scenes ([`benchmarks/manim_scenes.py`](benchmarks/manim_scenes.py) mirrors
+[`src/scenes.rs`](src/scenes.rs)), each in a fresh process and a fresh output directory.
 
-## Why Crabim?
+### Footprint and cold start
 
-Manim is brilliant at what it does, but every render drags along a Python
-interpreter, NumPy, Cairo, Pango and friends. Crabim keeps the mental model
-that makes Manim pleasant — mobjects made of cubic Bézier curves, animations
-like `Create`, `FadeIn`, `Transform`, `Rotate`, and a `Scene` you `play` them
-in — and rewrites that core in Rust:
+| Metric | Manim (Python) | rsmanim (Rust) | rsmanim advantage |
+| --- | ---: | ---: | ---: |
+| Install footprint | 305.5 MB virtualenv, 34 Python packages | 0.71 MB single binary, 1 crate | **430× smaller** |
+| Runtime prerequisites | Python 3.11+ and native graphics stack | none (optional `ffmpeg` for MP4) | — |
+| Cold start (`--version`) | 2,251 ms | 17 ms | **132× faster** |
+| `import manim` | 2,323 ms | n/a | — |
 
-- **Tiny and native.** One ~0.7 MB executable, one dependency ([`tiny-skia`](https://crates.io/crates/tiny-skia)).
-  No interpreter startup, no per-frame Python object graph.
-- **Manim semantics, matched from source.** Default `smooth` rate function, `Create`'s
-  outline-then-fill behaviour, Fade's shift/scale options, fill/stroke colors and
-  opacities, `stroke_width` in Manim units, the 8-unit-tall frame with +y up, and the
-  same low/medium/high quality presets.
-- **Resolution-independent timeline.** Animations are sampled at 60 Hz in world
-  coordinates, so one scene can render to any size or frame rate.
-- **Output that just works.** H.264 MP4 through `ffmpeg` if you have it, or pure-Rust
-  PNG frames / last-frame snapshots if you don't.
+### Render wall time (seconds, median of 3)
 
-> **Status: early (v0.1).** This is a working, tested foundation for the core of Manim —
-> not a complete replacement yet. Text/LaTeX, SVG, 3D and updaters are on the
-> [roadmap](#roadmap). See [What works today](#what-works-today) and
-> [docs/migration-plan.md](docs/migration-plan.md) for the exact port status.
+| Scene | Quality | Frames | rsmanim | Manim | Speedup |
+| --- | --- | ---: | ---: | ---: | ---: |
+| `hello` | low | 93 | 0.57 s | 4.23 s | **7.45×** |
+| `hello` | medium | 186 | 1.35 s | 7.50 s | **5.57×** |
+| `hello` | high | 372 | 4.48 s | 15.52 s | **3.47×** |
+| `graph` | low | 74 | 0.48 s | 4.75 s | **9.81×** |
+| `graph` | medium | 147 | 1.04 s | 5.80 s | **5.56×** |
+| `graph` | high | 294 | 3.31 s | 12.04 s | **3.64×** |
+| `orbit` | low | 72 | 0.51 s | 3.98 s | **7.83×** |
+| `orbit` | medium | 144 | 1.09 s | 5.84 s | **5.37×** |
+| `orbit` | high | 288 | 3.36 s | 12.49 s | **3.72×** |
+| `square_to_circle` | low | 52 | 0.51 s | 4.30 s | **8.35×** |
+| `square_to_circle` | medium | 105 | 1.09 s | 5.19 s | **4.77×** |
+| `square_to_circle` | high | 210 | 2.74 s | 11.82 s | **4.31×** |
+
+**All 12 renders are faster in rsmanim: 3.47× to 9.81×, median 5.47×, geometric mean 5.50×.**
+
+### Throughput (frames per second, median)
+
+| Scene | Quality | rsmanim | Manim | Speedup |
+| --- | --- | ---: | ---: | ---: |
+| `hello` | low | 163.7 | 22.0 | **7.45×** |
+| `hello` | medium | 138.0 | 24.8 | **5.57×** |
+| `hello` | high | 83.1 | 24.0 | **3.47×** |
+| `graph` | low | 152.7 | 15.6 | **9.81×** |
+| `graph` | medium | 141.1 | 25.4 | **5.56×** |
+| `graph` | high | 88.8 | 24.4 | **3.64×** |
+| `orbit` | low | 141.6 | 18.1 | **7.83×** |
+| `orbit` | medium | 132.4 | 24.7 | **5.37×** |
+| `orbit` | high | 85.8 | 23.1 | **3.72×** |
+| `square_to_circle` | low | 101.0 | 12.1 | **8.35×** |
+| `square_to_circle` | medium | 96.6 | 20.2 | **4.77×** |
+| `square_to_circle` | high | 76.7 | 17.8 | **4.31×** |
+
+### Peak memory (MiB, median of sampled peak RSS)
+
+| Scene | Quality | rsmanim (own process) | rsmanim + `ffmpeg` child | Manim | Manim ÷ rsmanim own |
+| --- | --- | ---: | ---: | ---: | ---: |
+| `hello` | low | 7 | 183 | 169 | **25.3×** |
+| `hello` | medium | 9 | 365 | 291 | **33.6×** |
+| `hello` | high | 13 | 765 | 564 | **43.2×** |
+| `graph` | low | 11 | 162 | 170 | **16.0×** |
+| `graph` | medium | 13 | 313 | 289 | **22.9×** |
+| `graph` | high | 17 | 647 | 573 | **33.6×** |
+| `orbit` | low | 7 | 167 | 199 | **28.7×** |
+| `orbit` | medium | 9 | 329 | 327 | **36.9×** |
+| `orbit` | high | 13 | 700 | 574 | **43.2×** |
+| `square_to_circle` | low | 6 | 158 | 167 | **26.0×** |
+| `square_to_circle` | medium | 8 | 322 | 284 | **33.8×** |
+| `square_to_circle` | high | 13 | 674 | 565 | **44.1×** |
+
+rsmanim's own renderer peaks at **6–17 MB** across every scene and quality (median **33.6×** less
+than Manim's 167–574 MB). The `ffmpeg` child it pipes frames to is what pushes the
+total process-tree memory up: with the encoder included, memory is roughly a wash — median
+Manim ÷ rsmanim-tree is **0.90×** (rsmanim's tree is slightly larger at 1080p60). PNG-frame output
+(`--frames`) skips `ffmpeg` entirely.
+
+### Output size (KiB, median)
+
+| Scene | Quality | rsmanim | Manim |
+| --- | --- | ---: | ---: |
+| `hello` | low | 73.5 | 65.4 |
+| `hello` | medium | 136.0 | 124.0 |
+| `hello` | high | 264.4 | 239.9 |
+| `graph` | low | 17.1 | 39.1 |
+| `graph` | medium | 30.7 | 65.3 |
+| `graph` | high | 79.9 | 112.6 |
+| `orbit` | low | 39.2 | 43.8 |
+| `orbit` | medium | 71.5 | 80.5 |
+| `orbit` | high | 155.7 | 161.0 |
+| `square_to_circle` | low | 48.7 | 37.5 |
+| `square_to_circle` | medium | 91.0 | 66.8 |
+| `square_to_circle` | high | 166.9 | 135.9 |
+
+### How to read the numbers
+
+- **Wall time** is end-to-end: from process spawn to the final MP4 on disk. It includes Python /
+  rsmanim startup, scene construction, rasterization of every frame and video encoding.
+- **Manim** ran with its default `-ql` / `-qm` / `-qh` presets and its built-in PyAV encoder.
+  **rsmanim** pipes raw RGBA frames to `ffmpeg` (libx264, `-preset medium -crf 18`), so the
+  comparison includes encoding on both sides.
+- **Memory** is peak RSS of the whole process tree, sampled every 10 ms. For rsmanim both the
+  Rust process and its `ffmpeg` child are reported separately; for Manim the Python process
+  includes libav. The summary card quotes rsmanim's own-process figure and says so.
+- **Output sizes** differ slightly because the encoders use different default settings. Manim's
+  axes also draw extra default decorations (numbers/labels) that rsmanim's scenes do not.
+- The scenes are 3–6 s synthetic demos on one laptop; read the factors as orders of magnitude,
+  not guarantees. The raw samples (all three runs per cell) are in
+  [`benchmarks/results.json`](benchmarks/results.json).
+
+## Manim vs rsmanim
+
+| | Manim Community (Python) | rsmanim (Rust) |
+| --- | --- | --- |
+| Language / runtime | Python 3.11+ + NumPy, SciPy, PyAV, PyCairo, Pango (ManimPango), skia-pathops, moderngl, networkx, … | Rust, one dependency ([`tiny-skia`](https://crates.io/crates/tiny-skia)) |
+| Install | Python + system graphics libraries + ~30 Python packages | one binary (+ optional `ffmpeg` on `PATH` for MP4) |
+| Cold start (`--version`) | see [cold start table](#footprint-and-cold-start) | see [cold start table](#footprint-and-cold-start) |
+| Render engine | Cairo (CPU) / OpenGL renderer, one frame at a time | `tiny-skia` rasterizer, 60 Hz world-space timeline |
+| Video encoding | PyAV (libav) in-process | `ffmpeg` child process (H.264, CRF 18) — or PNG frames with no ffmpeg at all |
+| Scripting model | Python `Scene` subclasses | Rust library + `Scene` / `MobId`, or built-in CLI scenes |
+| Config / plugins / interactivity | `manim.cfg`, plugin system, `-p` preview | not yet |
+
+### Feature parity
+
+Legend: ✅ supported · ⚠️ partial · ❌ not in rsmanim yet.
+
+| Feature | Manim | rsmanim | Notes |
+| --- | :---: | :---: | --- |
+| Cubic-Bézier `VMobject` (points + style) | ✅ | ✅ | fill/stroke color, opacity, width, transforms baked into points |
+| `Circle`, `Square`, `Rectangle`, `Polygon`, `RegularPolygon`, `Triangle`, `Line`, `Arrow`, `Dot` | ✅ | ✅ | shape constructors as constructor namespaces (`Circle::new`) |
+| `Arc`, `Angle`, `Brace`, `Ellipse`, `Star`, `DashedVMobject` | ✅ | ❌ | roadmap |
+| `VGroup` / submobjects | ✅ | ❌ | each mobject is a flat list of cubic segments; arrows are multi-subpath |
+| `Text`, `MarkupText` (font shaping) | ✅ | ❌ | roadmap |
+| `Tex`, `MathTex` (LaTeX / Typst) | ✅ | ❌ | roadmap |
+| SVG import | ✅ | ❌ | roadmap |
+| 3D scenes, `Surface`, OpenGL renderer | ✅ | ❌ | roadmap |
+| Updaters: `ValueTracker`, `always_redraw`, `add_updater` | ✅ | ❌ | roadmap |
+| `Create` | ✅ | ✅ | outline-then-fill, same two-phase `ShowPartial` behaviour |
+| `FadeIn` (with `shift`, `scale`) / `FadeOut` (with `shift`) | ✅ | ✅ | |
+| `Transform` | ✅ | ✅ | curve counts aligned by exact de Casteljau splitting |
+| `Rotate`, `Scale`, `Shift` | ✅ | ✅ | `Rotate`/`Scale` optionally about a point |
+| Concurrent `self.play(a, b, …)` | ✅ | ✅ | `scene.play_all(vec![…], run_time)` |
+| `AnimationGroup`, `lag_ratio`, `Write`, `DrawBorderThenFill`, `MoveAlongPath`, `Indicate`, `Wiggle` | ✅ | ❌ | roadmap |
+| Easing / rate functions | ~20 | 11 | includes Manim's default `smooth` (same logistic formula) |
+| `Axes`, `coords_to_point`, `plot` | ✅ | ✅ | `x_axis`, `y_axis`, ticks, function plots |
+| Axis labels, numbers, `NumberLine`, `NumberPlane`, `PolarPlane` | ✅ | ❌ | roadmap |
+| `Wait` | ✅ | ✅ | `scene.wait(seconds)` |
+| Quality presets | ✅ | ✅ | identical low 854×480@15, medium 1280×720@30, high 1920×1080@60 |
+| Output: MP4 / PNG frames / last-frame PNG | ✅ | ✅ | rsmanim has no GIF output yet |
+| CLI | full (`render`, `init`, `plugins`, `checkhealth`, …) | `render`, `list` | |
+| Config file, plugins, interactive embed | ✅ | ❌ | |
+| PyO3 bridge / drop-in Python package | — | ❌ | roadmap |
+| Tests | large suite | 45 tests (math, timeline, pixel-level renders) | `cargo test`, clippy clean |
+
+**Where Manim still wins:** text and LaTeX rendering, SVG import, 3D/OpenGL, updaters, plugins,
+a decade of edge-case handling and a huge community. rsmanim ports the animation core, not the
+whole ecosystem yet.
+
+**Where rsmanim wins:** one native binary instead of a Python + Cairo + Pango + NumPy stack,
+faster renders and startup, a fraction of the memory, and scenes that are type-checked Rust.
+See the numbers in [Benchmark](#benchmark).
 
 ## Quick start
 
 Requirements: **Rust 1.82+** (developed with 1.100). `ffmpeg` on `PATH` is needed only for MP4
-output; `--frames` and `--last-frame` need nothing else.
+output; `--frames` and `--last-frame` use the built-in PNG encoder and need nothing else.
 
 ```sh
-git clone <your-fork-url> crabim && cd crabim
+git clone <your-fork-url> rsmanim && cd rsmanim
 
 cargo run --release -- list                       # built-in scenes
 cargo run --release -- render hello               # -> out/hello.mp4 (1280x720 @ 30 fps)
 cargo run --release -- render graph -q high       # 1920x1080 @ 60 fps
 cargo run --release -- render orbit --frames out/orbit-frames --last-frame out/orbit.png
 cargo run --release --example square_to_circle    # Manim's README scene, in Rust
-cargo test                                        # 45 tests: math, timeline, pixels
+cargo test                                        # 45 tests
 ```
 
 Demo: [`docs/demo.mp4`](docs/demo.mp4) — the `hello` scene, 6.2 s, 720p30, 139 KB.
+
+### CLI reference
+
+```text
+rsmanim list
+rsmanim render <scene> [OPTIONS]
+rsmanim --help | --version
+
+OPTIONS (render):
+    -q, --quality <low|medium|high>   Resolution and frame rate preset [default: medium]
+        --fps <N>                     Override the preset frame rate
+    -o, --out <FILE>                  Output video path [default: out/<scene>.mp4]
+        --frames <DIR>                Write PNG frames (frame_00000.png, ...) instead of a video
+        --last-frame <FILE>           Also save the last frame as a PNG
+```
+
+| Preset | Resolution | Frame rate |
+| --- | --- | --- |
+| `low` | 854 × 480 | 15 fps |
+| `medium` (default) | 1280 × 720 | 30 fps |
+| `high` | 1920 × 1080 | 60 fps |
+
+MP4 output requires `ffmpeg` with `libx264` on `PATH`. If it is missing, rsmanim says so and
+suggests `--frames <dir>`.
 
 ## Built-in scenes
 
@@ -79,10 +233,12 @@ Demo: [`docs/demo.mp4`](docs/demo.mp4) — the `hello` scene, 6.2 s, 720p30, 139
 <img src="docs/preview-square-to-circle.png" width="270" alt="square_to_circle scene: pink circle with red outline">
 </div>
 
+Every Manim scene in the benchmark mirrors one of these four — see
+[`benchmarks/manim_scenes.py`](benchmarks/manim_scenes.py) next to [`src/scenes.rs`](src/scenes.rs).
+
 ## Write your own scene
 
-Scenes are ordinary Rust programs using the `crabim` library. Here is Manim's README
-example, ported:
+Scenes are ordinary Rust programs using the `rsmanim` library. Manim's README example, ported:
 
 ```python
 # Manim (Python)
@@ -100,9 +256,9 @@ class SquareToCircle(Scene):
 ```
 
 ```rust
-// Crabim (Rust) — full file in examples/square_to_circle.rs
+// rsmanim (Rust) — full file in examples/square_to_circle.rs
 use std::f64::consts::TAU;
-use crabim::*;
+use rsmanim::*;
 
 fn main() -> Result<(), Box<dyn std::error::Error>> {
     let mut scene = Scene::new();
@@ -123,12 +279,11 @@ fn main() -> Result<(), Box<dyn std::error::Error>> {
 }
 ```
 
-(Compared with Manim's snippet the shapes are scaled 1.5× for a nicer frame; `flip` is
-not implemented yet.)
+(The shapes are scaled 1.5× for a nicer frame; `flip` is not implemented yet.)
 
 ### Coming from Manim: API map
 
-| Manim (Python) | Crabim (Rust) |
+| Manim (Python) | rsmanim (Rust) |
 | --- | --- |
 | `Circle(radius=1.5, color=BLUE)` | `Circle::new(1.5).color(BLUE)` |
 | `Square(side_length=2)` / `Rectangle(w, h)` | `Square::new(2.0)` / `Rectangle::new(w, h)` |
@@ -137,67 +292,34 @@ not implemented yet.)
 | `mob.set_fill(PINK, opacity=0.5)` | `.fill(PINK, 0.5)` (builder) or `mob.set_fill(PINK, 0.5)` (`&mut`) |
 | `mob.set_stroke(BLUE, width=6)` | `.stroke(BLUE, 6.0)` / `set_stroke` |
 | `mob.shift(UP); mob.rotate(PI/2); mob.scale(2)` | `mob.shift(UP); mob.rotate(PI/2, OUT, ORIGIN); mob.scale(2.0, ORIGIN)` or chain `.shifted(UP).rotated(...).scaled(...)` |
-| `self.add(mob)` | `let id = scene.add(mob);` (a `MobId` handle) |
+| `self.add(mob)` | `let id = scene.add(mob);` (`MobId` handle) |
 | `self.play(Create(m), run_time=1.5)` | `scene.play(Create::new(id), 1.5)` |
 | `self.play(a, b, ..., run_time=2)` | `scene.play_all(vec![Box::new(a), Box::new(b)], 2.0)` |
 | `self.wait(1)` | `scene.wait(1.0)` |
 | `rate_func=linear` | `scene.play_with(anim, 1.5, rate::linear)` |
 | `Axes(x_range, y_range).plot(f)` | `Axes::new(x_range, y_range, len_x, len_y).plot(f, x_range, samples)` |
-| `config.quality = "high"` | `Quality::High` (`Low` 854×480@15, `Medium` 1280×720@30, `High` 1920×1080@60) |
-| `manim -qm scene.py SceneName` | `crabim render <built-in scene>` (custom scenes are binaries using the library) |
+| `config.quality = "high"` | `Quality::High` (or CLI `-q high`) |
+| `manim -qm scene.py SceneName` | `rsmanim render <built-in scene>`; custom scenes are Rust binaries using the library |
 
-Available animation types: `Create`, `FadeIn` (`.shift()`, `.scale()`), `FadeOut` (`.shift()`),
+Available animations: `Create`, `FadeIn` (`.shift()`, `.scale()`), `FadeOut` (`.shift()`),
 `Transform`, `Rotate` (`.about()`, `.axis()`), `Scale` (`.about()`), `Shift`.
 Rate functions in `rate`: `linear`, `smooth` (default), `smoothstep`, `smootherstep`,
 `smoothererstep`, `rush_into`, `rush_from`, `slow_into`, `double_smooth`, `there_and_back`,
 `there_and_back_with_pause`.
 
-## CLI reference
+## Build
 
-```text
-crabim list
-crabim render <scene> [OPTIONS]
-crabim --help | --version
-
-OPTIONS (render):
-    -q, --quality <low|medium|high>   Resolution and frame rate preset [default: medium]
-        --fps <N>                     Override the preset frame rate
-    -o, --out <FILE>                  Output video path [default: out/<scene>.mp4]
-        --frames <DIR>                Write PNG frames (frame_00000.png, ...) instead of a video
-        --last-frame <FILE>           Also save the last frame as a PNG
+```sh
+cargo build --release          # target/release/rsmanim (~0.7 MB)
+cargo test                     # 45 tests: math, timeline, pixel-level renders
+cargo fmt --check && cargo clippy --all-targets
+cargo run --release --example square_to_circle
 ```
 
-| Preset | Resolution | Frame rate |
-| --- | --- | --- |
-| `low` | 854 × 480 | 15 fps |
-| `medium` (default) | 1280 × 720 | 30 fps |
-| `high` | 1920 × 1080 | 60 fps |
+The release profile uses `lto = "thin"` and `codegen-units = 1`. The only dependency is
+`tiny-skia` (2D rasterizer + PNG encoder); `ffmpeg` is invoked only when writing MP4.
 
-MP4 output requires `ffmpeg` with `libx264` on `PATH`. If it is missing, Crabim tells you and
-suggests `--frames <dir>`, which uses only the built-in PNG encoder.
-
-## What works today
-
-- **Mobjects & style** — cubic Bézier `VMobject` (points in groups of four, Manim-style);
-  exact 4-curve circles, squares/rectangles, polygons, regular polygons, triangles, lines,
-  open-stroke arrows, filled dots; fill/stroke colors, opacities, stroke width; transforms baked
-  into points; `partial()` paths and exact curve-count alignment by recursive splitting.
-- **Animations** — the seven types above, run individually or concurrently (`play_all`), with
-  arbitrary rate functions. `Transform` between shapes with different curve counts (e.g. a
-  3-curve triangle and a 4-curve circle) stays exact at both ends because extra curves are added
-  by de Casteljau splitting, preserving corners.
-- **Timeline & rendering** — 60 Hz world-space frames, aspect-correct framing (height 8 units,
-  origin centered, +y up), anti-aliased fill + stroke through `tiny-skia`, MP4 via `ffmpeg`
-  stdin pipe, PNG frames, last-frame PNG.
-- **Extras** — the core Manim palette, `Axes` with ticks and function plotting, four
-  built-in scenes, 45 passing tests, clean `clippy`.
-
-**Not in v0.1:** text / `Text` / `MathTex` / LaTeX, `VGroup`/submobjects, updaters and
-`ValueTracker`, SVG import, 3D / OpenGL, `Arc`/`Angle`/`Brace` and other advanced geometry,
-`lag_ratio` and animation groups, config files, plugins, and a PyO3 bridge for using Crabim from
-Python. See [Roadmap](#roadmap).
-
-## How it works
+### How it works
 
 ```text
  your scene (Rust)
@@ -211,91 +333,84 @@ Python. See [Roadmap](#roadmap).
    └─▶ raw RGBA over stdin ──▶ ffmpeg ──▶ H.264 MP4
 ```
 
-- **`src/bezier.rs`** — `cubic_at`, `split_cubic`, `partial_cubic`, `partial_path_points`
-  (from `manim/utils/bezier.py`).
-- **`src/rate.rs`** — Manim's easing functions (`manim/utils/rate_functions.py`).
-- **`src/space.rs`, `src/color.rs`** — `[f64; 3]` vector math with Rodrigues rotation; RGBA and
-  the core Manim palette.
-- **`src/vmobject.rs`** — `VMobject`: points, style, transforms, `partial`, `with_curves`,
-  `interpolate`.
-- **`src/geometry.rs`, `src/graphing.rs`** — shape constructors and `Axes`.
-- **`src/animation.rs`** — the `Animation` trait and the seven animations.
-- **`src/scene.rs`** — `Scene` with `add`, `play`, `play_with`, `play_all`, `wait`, timeline and
-  render helpers.
-- **`src/render.rs`** — rasterizer (`tiny-skia`), frame mapping, PNG/MP4 output.
-- **`src/scenes.rs`** — the built-in scenes.
-- **`src/main.rs`** — the `crabim` CLI.
+| Module | Responsibility |
+| --- | --- |
+| `src/bezier.rs` | `cubic_at`, `split_cubic`, `partial_cubic`, `partial_path_points` (from `manim/utils/bezier.py`) |
+| `src/rate.rs` | Manim's easing functions (`manim/utils/rate_functions.py`) |
+| `src/space.rs`, `src/color.rs` | `[f64; 3]` math with Rodrigues rotation; RGBA and the core Manim palette |
+| `src/vmobject.rs` | `VMobject`: points, style, transforms, `partial`, `with_curves`, `interpolate` |
+| `src/geometry.rs`, `src/graphing.rs` | shape constructors and `Axes` |
+| `src/animation.rs` | `Animation` trait and the seven animations |
+| `src/scene.rs` | `Scene`: `add`, `play`, `play_with`, `play_all`, `wait`, timeline, render helpers |
+| `src/render.rs` | rasterizer (`tiny-skia`), frame mapping, PNG/MP4 output |
+| `src/scenes.rs` | the four built-in scenes |
+| `src/main.rs` | the `rsmanim` CLI |
 
-## Performance
-
-End-to-end wall time of `crabim render` (rasterizing every frame, sending it to `ffmpeg`, and
-writing the MP4), median of 3 runs on an **Intel Core i5-1035G1 (4 cores), Windows 11, rustc
-1.100.1**, release build (`lto = "thin"`, `codegen-units = 1`), single-threaded rasterization:
-
-| Scene | Preset | Output frames | Wall time (median) | Throughput |
-| --- | --- | ---: | ---: | ---: |
-| `hello` | high — 1920×1080 @ 60 | 372 | 5.73 s | ~65 frames/s |
-| `hello` | medium — 1280×720 @ 30 | 186 | 1.70 s | ~109 frames/s |
-| `graph` | medium — 1280×720 @ 30 | 147 | 1.14 s | ~129 frames/s |
-| `orbit` | medium — 1280×720 @ 30 | 144 | 1.29 s | ~112 frames/s |
-| `square_to_circle` | medium — 1280×720 @ 30 | 105 | 1.17 s | ~90 frames/s |
-
-Reproduce with `cargo build --release` and e.g. `target/release/crabim render hello -q high`
-(or `target\release\crabim.exe` on Windows). Timings vary by roughly ±15% run to run, and these
-numbers include launching and piping every frame to `ffmpeg`.
-
-**These are not a head-to-head comparison with Python Manim** — Manim was not installed on the
-benchmark machine. They show what the Rust core does end-to-end on this machine. The structural
-wins over Manim are the single ~0.7 MB binary, no interpreter/NumPy/Cairo startup, and no
-Python work per frame; the H.264 encode itself is still done by `ffmpeg`.
-
-## Built with `rust-anything`
+### Built with `rust-anything`
 
 The port started from the analysis produced by
-[`erkamyaman/rust-anything`](https://github.com/erkamyaman/rust-anything) v6.4.0 against the Manim
+[`erkamyaman/rust-anything`](https://github.com/erkamyaman/rust-anything) v6.4.0 on the Manim
 Community repository:
 
 ```sh
 rust-anything analyze . --whole-app
 ```
 
-Key findings that shaped the project (full plan and port-status table in
-[docs/migration-plan.md](docs/migration-plan.md)):
-
-- **62,566 lines** of Python in 201 files; the `manim/` package alone is **60,132 lines**
-  and is one tangled dependency piece.
-- The tool flags `manim/` as **blocked** for its bridge/record/diff pipeline: dynamic code
-  (`eval`, computed imports) and NumPy-array boundaries mean there is no bridgeable unit to
-  record before a renderer exists. It reports **0 recommended first ports** and classifies the
-  app shape as a **CLI**.
+- **62,566 lines** of Python in 201 files; `manim/` alone is **60,132 lines** in one tangled
+  dependency piece and is flagged **blocked** for rust-anything's bridge/record pipeline
+  (dynamic code and NumPy-array boundaries), with **0 recommended first ports**; app shape: **CLI**.
 - Its dependency→crate fit pointed at the Rust stack: no pure-Rust match for Cairo/Pango/moderngl,
-  partial matches for NumPy (`ndarray`) and `av` (`ffmpeg-next`); for the renderer Crabim
-  therefore uses `tiny-skia` directly and keeps `ffmpeg` as an external encode step.
+  partial matches for NumPy (`ndarray`) and `av` (`ffmpeg-next`); rsmanim therefore uses `tiny-skia`
+  directly and keeps `ffmpeg` as the optional encode step.
+- Because rust-anything's `record`/`diff`/`gate` verifies JSON/PyO3-bridged functions, rsmanim is
+  **not** gated by it yet; verification is its own 45-test math/timeline/pixel suite. Bridging the
+  pure math kernels (`bezier`, `rate_functions`) via PyO3 is the natural next step.
 
-Because rust-anything's `record`/`diff`/`gate` checks are built for JSON/PyO3-bridged functions,
-Crabim is **not** gated by them yet; it is verified by its own math-timeline-pixel test suite.
-Bridging the pure math kernels (`bezier`, `rate_functions`) through PyO3 and recording them
-against the Python original is the natural next step for a rust-anything gate.
+Full plan, findings and a module-by-module port status table:
+[docs/migration-plan.md](docs/migration-plan.md).
+
+### Reproduce the benchmark
+
+```sh
+# 1. build rsmanim and set up the Manim virtualenv
+cargo build --release
+uv venv benchmarks/.venv
+uv pip install --python benchmarks/.venv/Scripts/python.exe manim psutil
+
+# 2. run the full matrix (4 scenes × 3 qualities × 2 tools × 3 runs)
+python benchmarks/run_bench.py --runs 3
+
+# 3. regenerate the SVG cards in assets/
+python benchmarks/make_cards.py
+```
+
+Raw numbers: [`benchmarks/results.json`](benchmarks/results.json). The Manim scenes are in
+[`benchmarks/manim_scenes.py`](benchmarks/manim_scenes.py), the runner in
+[`benchmarks/run_bench.py`](benchmarks/run_bench.py).
 
 ## Roadmap
 
 - [ ] **Text & LaTeX** — `Text` (font shaping), `MathTex`/`Tex` (LaTeX or typst), alignment
-- [ ] **Groups & updaters** — `VGroup`/submobjects, `ValueTracker`, `always_redraw`, `AddUpdater`
+- [ ] **Groups & updaters** — `VGroup`/submobjects, `ValueTracker`, `always_redraw`
 - [ ] **Richer animations** — `AnimationGroup` with `lag_ratio`, `DrawBorderThenFill`,
-  `MoveAlongPath`, `UpdateFromAlphaFunc`, easing that overshoots (`ease_out_back`)
+  `MoveAlongPath`, `UpdateFromAlphaFunc`, overshooting easing
 - [ ] **More geometry** — `Arc`, `ArcBetweenPoints`, `Angle`, `Brace`, `Ellipse`, `DashedVMobject`
-- [ ] **SVG import** (`usvg`/`resvg`) and text-free icon shapes
+- [ ] **SVG import** (`usvg`/`resvg`)
 - [ ] **3D & surfaces** — wgpu-based renderer, `ThreeDScene`, `Surface`
-- [ ] **Drop-in bridge** — PyO3 module exposing `crabim` math/render to Python; record/replay
-  `bezier` and `rate_functions` with rust-anything
-- [ ] **Project ergonomics** — config file, scene discovery, more CLI commands
+- [ ] **Drop-in bridge** — PyO3 module exposing `rsmanim` to Python; record/replay `bezier` and
+  `rate_functions` with rust-anything
+- [ ] **Project ergonomics** — config file, scene discovery, GIF output, more CLI commands
 
-## License & credits
+## License
 
 MIT — see [LICENSE](LICENSE).
 
-Crabim is an independent project inspired by [Manim Community Edition](https://github.com/ManimCommunity/manim)
+rsmanim is an independent project inspired by [Manim Community Edition](https://github.com/ManimCommunity/manim)
 (also MIT licensed), originally created by Grant Sanderson and now maintained by The Manim
-Community Developers. The palette values, animation semantics, defaults and module mapping were
-taken from the Manim source; Crabim contains no Manim code and is not affiliated with or endorsed
+Community Developers. Palette values, animation semantics, defaults and the module mapping were
+taken from the Manim source; rsmanim contains no Manim code and is not affiliated with or endorsed
 by the Manim Community.
+
+Logo and banner: [`assets/logo.png`](assets/logo.png), [`assets/readme-banner.png`](assets/readme-banner.png)
+(hand-drawn flat SVG sources in [`assets/logo.html`](assets/logo.html) and
+[`assets/banner.html`](assets/banner.html)).

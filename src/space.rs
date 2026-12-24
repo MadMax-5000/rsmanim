@@ -1,4 +1,4 @@
-//! 3D vector helpers. Manim builds on NumPy arrays; Crabim uses plain `[f64; 3]`.
+//! 3D vector helpers. Manim builds on NumPy arrays; rsmanim uses plain `[f64; 3]`.
 
 pub type Vec3 = [f64; 3];
 
