@@ -78,9 +78,7 @@ def spread(values: list[float]) -> str:
 # --------------------------------------------------------------------------
 
 SUMMARY_CSS = """
-.card{width:2400px;padding:42px 56px 32px;border-radius:36px;border:2px solid #1B2634;
-  background:radial-gradient(1100px 560px at 8% -20%,rgba(255,90,31,.17),transparent 62%),
-             radial-gradient(1100px 620px at 96% 130%,rgba(88,196,221,.10),transparent 60%),#0B1017}
+.card{width:2400px;padding:42px 56px 32px;border-radius:36px;border:2px solid #1B2634;background:#0B1017}
 .top{display:flex;justify-content:space-between;align-items:center}
 .eyebrow{display:flex;align-items:center;gap:14px;font-weight:700;font-size:25px;letter-spacing:.12em;color:#9CAAB9}
 .dot{width:14px;height:14px;border-radius:50%;background:#FF5A1F;display:inline-block}
@@ -159,10 +157,7 @@ def summary_html(res: dict) -> str:
 
 SYSTEMS_CSS = """
 .grid{width:2400px;display:grid;grid-template-columns:repeat(3,1fr);gap:36px}
-.panel{padding:36px 40px 32px;border-radius:32px;border:2px solid #1B2634;display:flex;flex-direction:column;min-height:640px;
-  background:radial-gradient(560px 300px at 10% -10%,rgba(255,90,31,.12),transparent 60%),#0C1219}
-.panel.blue{background:radial-gradient(560px 300px at 10% -10%,rgba(88,196,221,.10),transparent 60%),#0C1219}
-.panel.gold{background:radial-gradient(560px 300px at 10% -10%,rgba(247,217,111,.09),transparent 60%),#0C1219}
+.panel{padding:36px 40px 32px;border-radius:32px;border:2px solid #1B2634;display:flex;flex-direction:column;min-height:640px;background:#0E141C}
 .eyebrow{font-weight:700;font-size:24px;letter-spacing:.13em;color:#8D9CAD;text-transform:uppercase}
 .bigrow{display:flex;align-items:flex-end;gap:22px;margin-top:22px}
 .bignum{font-family:"Space Grotesk","Inter",sans-serif;font-variant-numeric:tabular-nums;font-weight:700;
@@ -182,9 +177,9 @@ SYSTEMS_CSS = """
 .sw.blue-dim{background:#2E7484}
 .track{height:24px;border-radius:12px;background:#131B25;overflow:hidden}
 .fill{height:100%;border-radius:12px}
-.fill.orange{background:linear-gradient(90deg,#FF8A4C,#FF5A1F)}
-.fill.blue{background:linear-gradient(90deg,#7ED6EB,#3FA9C4)}
-.fill.blue-dim{background:linear-gradient(90deg,#3E8FA5,#2A6E83)}
+.fill.orange{background:#FF5A1F}
+.fill.blue{background:#58C4DD}
+.fill.blue-dim{background:#2E7484}
 .barval{font-family:"Space Grotesk","Inter",sans-serif;font-variant-numeric:tabular-nums;font-weight:600;
   font-size:32px;color:#EAF0F6;text-align:right;white-space:nowrap}
 .foot{margin-top:auto;padding-top:24px;border-top:2px solid #17212E;font-weight:500;font-size:22px;line-height:1.45;color:#71808F}
@@ -240,7 +235,7 @@ def systems_html(res: dict) -> str:
 </div>"""
 
     panel_start = f"""
-<div class="panel blue">
+<div class="panel">
   <div class="eyebrow">Cold start · --version</div>
   <div class="bigrow"><div class="bignum">{rs_ms:.0f}<span class="unit">ms</span></div><div class="pill blue">{esc(ratio(start_ratio))} faster</div></div>
   <div class="sub">rsmanim boots instantly — there is no interpreter, NumPy or Cairo to import.</div>
@@ -253,7 +248,7 @@ def systems_html(res: dict) -> str:
 </div>"""
 
     panel_mem = f"""
-<div class="panel gold">
+<div class="panel">
   <div class="eyebrow">Peak renderer memory</div>
   <div class="bigrow"><div class="bignum">{rs_core_hi:.0f}<span class="unit">MB</span></div><div class="pill gold">{esc(ratio(mem_ratio))} less</div></div>
   <div class="sub">rsmanim's own peak RSS at 1080p60 — and {spread(core_all)} MB across all 12 benchmark cells.</div>
@@ -279,31 +274,29 @@ def systems_html(res: dict) -> str:
 # --------------------------------------------------------------------------
 
 CHART_CSS = """
-.wrap{width:2400px;padding:50px 56px 44px;border-radius:36px;border:2px solid #1B2634;
-  background:radial-gradient(1200px 700px at 6% -12%,rgba(255,90,31,.13),transparent 60%),
-             radial-gradient(1100px 700px at 98% 108%,rgba(88,196,221,.09),transparent 58%),#0B1017}
+.wrap{width:2400px;padding:50px 56px 44px;border-radius:36px;border:2px solid #1B2634;background:#0B1017}
 .head{display:flex;justify-content:space-between;align-items:flex-end;padding-bottom:32px;border-bottom:2px solid #17212E}
 .title{font-family:"Space Grotesk","Inter",sans-serif;font-weight:700;font-size:76px;letter-spacing:-1.5px;line-height:1;color:#F3F7FB}
 .subtitle{font-weight:500;font-size:26px;color:#8B9AAB;margin-top:16px}
 .legend{display:flex;gap:38px;align-items:center;padding-bottom:6px}
 .lg{display:flex;align-items:center;gap:14px;font-weight:600;font-size:28px;color:#C9D5E1}
 .lg i{width:20px;height:20px;border-radius:6px;display:inline-block}
-.lg i.rs{background:linear-gradient(90deg,#FF8A4C,#FF5A1F)}
-.lg i.py{background:linear-gradient(90deg,#7ED6EB,#3FA9C4)}
+.lg i.rs{background:#FF5A1F}
+.lg i.py{background:#58C4DD}
 section{padding-top:34px}
 section + section{margin-top:22px;border-top:2px solid #151F2B}
 .sechead{display:flex;align-items:center;gap:22px;margin-bottom:8px}
 .badge{font-weight:700;font-size:23px;letter-spacing:.14em;color:#FFB48F;background:#24160F;border:2px solid #603220;border-radius:999px;padding:7px 20px 8px}
 .secmeta{font-weight:500;font-size:27px;color:#94A3B4}
 .secscale{margin-left:auto;font-weight:500;font-size:23px;color:#5D6C7B}
-.row{display:grid;grid-template-columns:390px 1fr 440px;column-gap:40px;align-items:center;padding:17px 0;border-bottom:2px solid rgba(255,255,255,.035)}
+.row{display:grid;grid-template-columns:390px 1fr 440px;column-gap:40px;align-items:center;padding:17px 0;border-bottom:2px solid #141D28}
 .scene{font-weight:600;font-size:37px;color:#EDF2F7;letter-spacing:-.2px}
 .frames{font-weight:500;font-size:23px;color:#63717F;margin-top:5px}
 .barcell{position:relative;display:flex;flex-direction:column;gap:9px;justify-content:center}
-.guide{position:absolute;top:-8px;bottom:-8px;width:2px;background:rgba(255,255,255,.055)}
+.guide{position:absolute;top:-8px;bottom:-8px;width:2px;background:#16202B}
 .bar{height:26px;border-radius:13px;min-width:8px}
-.bar.rs{background:linear-gradient(90deg,#FF8A4C,#FF5A1F)}
-.bar.py{background:linear-gradient(90deg,#7ED6EB,#3FA9C4)}
+.bar.rs{background:#FF5A1F}
+.bar.py{background:#58C4DD}
 .right{display:flex;flex-direction:column;gap:3px}
 .spd{font-family:"Space Grotesk","Inter",sans-serif;font-variant-numeric:tabular-nums;font-weight:700;font-size:44px;color:#FF6A2B;letter-spacing:-.5px}
 .spdw{font-weight:600;font-size:24px;color:#9CAAB9;margin-left:8px}

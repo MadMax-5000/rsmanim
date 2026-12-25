@@ -9,10 +9,7 @@ body{width:2400px;font-family:"Inter",sans-serif;color:#EDF2F7;-webkit-font-smoo
 .num{font-family:"Space Grotesk","Inter",sans-serif;font-variant-numeric:tabular-nums}
 
 .grid{width:2400px;display:grid;grid-template-columns:repeat(3,1fr);gap:36px}
-.panel{padding:36px 40px 32px;border-radius:32px;border:2px solid #1B2634;display:flex;flex-direction:column;min-height:640px;
-  background:radial-gradient(560px 300px at 10% -10%,rgba(255,90,31,.12),transparent 60%),#0C1219}
-.panel.blue{background:radial-gradient(560px 300px at 10% -10%,rgba(88,196,221,.10),transparent 60%),#0C1219}
-.panel.gold{background:radial-gradient(560px 300px at 10% -10%,rgba(247,217,111,.09),transparent 60%),#0C1219}
+.panel{padding:36px 40px 32px;border-radius:32px;border:2px solid #1B2634;display:flex;flex-direction:column;min-height:640px;background:#0E141C}
 .eyebrow{font-weight:700;font-size:24px;letter-spacing:.13em;color:#8D9CAD;text-transform:uppercase}
 .bigrow{display:flex;align-items:flex-end;gap:22px;margin-top:22px}
 .bignum{font-family:"Space Grotesk","Inter",sans-serif;font-variant-numeric:tabular-nums;font-weight:700;
@@ -32,9 +29,9 @@ body{width:2400px;font-family:"Inter",sans-serif;color:#EDF2F7;-webkit-font-smoo
 .sw.blue-dim{background:#2E7484}
 .track{height:24px;border-radius:12px;background:#131B25;overflow:hidden}
 .fill{height:100%;border-radius:12px}
-.fill.orange{background:linear-gradient(90deg,#FF8A4C,#FF5A1F)}
-.fill.blue{background:linear-gradient(90deg,#7ED6EB,#3FA9C4)}
-.fill.blue-dim{background:linear-gradient(90deg,#3E8FA5,#2A6E83)}
+.fill.orange{background:#FF5A1F}
+.fill.blue{background:#58C4DD}
+.fill.blue-dim{background:#2E7484}
 .barval{font-family:"Space Grotesk","Inter",sans-serif;font-variant-numeric:tabular-nums;font-weight:600;
   font-size:32px;color:#EAF0F6;text-align:right;white-space:nowrap}
 .foot{margin-top:auto;padding-top:24px;border-top:2px solid #17212E;font-weight:500;font-size:22px;line-height:1.45;color:#71808F}
@@ -52,7 +49,7 @@ body{width:2400px;font-family:"Inter",sans-serif;color:#EDF2F7;-webkit-font-smoo
   </div>
   <div class="foot"><b>Manim:</b> 34 Python distributions in a 305.5 MB virtualenv, plus Python 3.12 and a native Cairo / Pango stack.</div>
 </div>
-<div class="panel blue">
+<div class="panel">
   <div class="eyebrow">Cold start · --version</div>
   <div class="bigrow"><div class="bignum">17<span class="unit">ms</span></div><div class="pill blue">132× faster</div></div>
   <div class="sub">rsmanim boots instantly — there is no interpreter, NumPy or Cairo to import.</div>
@@ -63,7 +60,7 @@ body{width:2400px;font-family:"Inter",sans-serif;color:#EDF2F7;-webkit-font-smoo
   </div>
   <div class="foot"><b>Median of 7 launches</b> (<span style="font-family:'Space Grotesk'">rsmanim --version</span> vs <span style="font-family:'Space Grotesk'">python -m manim --version</span>). Importing Manim alone takes 2,323 ms.</div>
 </div>
-<div class="panel gold">
+<div class="panel">
   <div class="eyebrow">Peak renderer memory</div>
   <div class="bigrow"><div class="bignum">13<span class="unit">MB</span></div><div class="pill gold">43.1× less</div></div>
   <div class="sub">rsmanim's own peak RSS at 1080p60 — and 6–17 MB across all 12 benchmark cells.</div>
