@@ -1,0 +1,230 @@
+<!doctype html>
+<html><head><meta charset="utf-8"><title>rsmanim vs Manim: render wall time</title>
+<style>
+@font-face{font-family:"Inter";src:url("../fonts/Inter.woff2") format("woff2");font-weight:400 800;font-style:normal;font-display:block}
+@font-face{font-family:"Space Grotesk";src:url("../fonts/SpaceGrotesk.woff2") format("woff2");font-weight:500 700;font-style:normal;font-display:block}
+*{margin:0;padding:0;box-sizing:border-box}
+html,body{background:transparent}
+body{width:2400px;font-family:"Inter",sans-serif;color:#EDF2F7;-webkit-font-smoothing:antialiased;text-rendering:geometricPrecision}
+.num{font-family:"Space Grotesk","Inter",sans-serif;font-variant-numeric:tabular-nums}
+
+.wrap{width:2400px;padding:50px 56px 44px;border-radius:36px;border:2px solid #1B2634;
+  background:radial-gradient(1200px 700px at 6% -12%,rgba(255,90,31,.13),transparent 60%),
+             radial-gradient(1100px 700px at 98% 108%,rgba(88,196,221,.09),transparent 58%),#0B1017}
+.head{display:flex;justify-content:space-between;align-items:flex-end;padding-bottom:32px;border-bottom:2px solid #17212E}
+.title{font-family:"Space Grotesk","Inter",sans-serif;font-weight:700;font-size:76px;letter-spacing:-1.5px;line-height:1;color:#F3F7FB}
+.subtitle{font-weight:500;font-size:26px;color:#8B9AAB;margin-top:16px}
+.legend{display:flex;gap:38px;align-items:center;padding-bottom:6px}
+.lg{display:flex;align-items:center;gap:14px;font-weight:600;font-size:28px;color:#C9D5E1}
+.lg i{width:20px;height:20px;border-radius:6px;display:inline-block}
+.lg i.rs{background:linear-gradient(90deg,#FF8A4C,#FF5A1F)}
+.lg i.py{background:linear-gradient(90deg,#7ED6EB,#3FA9C4)}
+section{padding-top:34px}
+section + section{margin-top:22px;border-top:2px solid #151F2B}
+.sechead{display:flex;align-items:center;gap:22px;margin-bottom:8px}
+.badge{font-weight:700;font-size:23px;letter-spacing:.14em;color:#FFB48F;background:#24160F;border:2px solid #603220;border-radius:999px;padding:7px 20px 8px}
+.secmeta{font-weight:500;font-size:27px;color:#94A3B4}
+.secscale{margin-left:auto;font-weight:500;font-size:23px;color:#5D6C7B}
+.row{display:grid;grid-template-columns:390px 1fr 440px;column-gap:40px;align-items:center;padding:17px 0;border-bottom:2px solid rgba(255,255,255,.035)}
+.scene{font-weight:600;font-size:37px;color:#EDF2F7;letter-spacing:-.2px}
+.frames{font-weight:500;font-size:23px;color:#63717F;margin-top:5px}
+.barcell{position:relative;display:flex;flex-direction:column;gap:9px;justify-content:center}
+.guide{position:absolute;top:-8px;bottom:-8px;width:2px;background:rgba(255,255,255,.055)}
+.bar{height:26px;border-radius:13px;min-width:8px}
+.bar.rs{background:linear-gradient(90deg,#FF8A4C,#FF5A1F)}
+.bar.py{background:linear-gradient(90deg,#7ED6EB,#3FA9C4)}
+.right{display:flex;flex-direction:column;gap:3px}
+.spd{font-family:"Space Grotesk","Inter",sans-serif;font-variant-numeric:tabular-nums;font-weight:700;font-size:44px;color:#FF6A2B;letter-spacing:-.5px}
+.spdw{font-weight:600;font-size:24px;color:#9CAAB9;margin-left:8px}
+.times{font-weight:500;font-size:24px;color:#7C8B9B}
+.times .num{font-weight:600;font-size:28px;color:#D7E2ED}
+.tickrow{display:grid;grid-template-columns:390px 1fr 440px;column-gap:40px;padding-top:12px}
+.ticks{position:relative;height:32px}
+.ticks span{position:absolute;top:0;transform:translateX(-50%);font-family:"Space Grotesk","Inter",sans-serif;
+  font-variant-numeric:tabular-nums;font-weight:500;font-size:23px;color:#5D6C7B;white-space:nowrap}
+.ticks span:first-child{transform:translateX(0)}
+.ticks span:last-child{transform:translateX(-100%)}
+</style></head>
+<body>
+<div class="wrap">
+  <div class="head">
+    <div>
+      <div class="title">Render wall time</div>
+      <div class="subtitle">Lower is better · seconds from process start to final MP4 on disk · median of 3 runs · MP4 encoding included</div>
+    </div>
+    <div class="legend">
+      <div class="lg"><i class="rs"></i>rsmanim (Rust)</div>
+      <div class="lg"><i class="py"></i>Manim 0.22.1 (Python)</div>
+    </div>
+  </div>
+<section>
+  <div class="sechead">
+    <div class="badge">LOW</div>
+    <div class="secmeta">854 × 480 @ 15 fps · 52–93 frames per scene</div>
+    <div class="secscale">bars scaled to this section's slowest render (4.75 s)</div>
+  </div>
+<div class="row">
+  <div><div class="scene">hello</div><div class="frames">93 frames</div></div>
+  <div class="barcell">
+    <div class="guide" style="left:25%"></div><div class="guide" style="left:50%"></div>
+    <div class="guide" style="left:75%"></div><div class="guide" style="left:100%"></div>
+    <div class="bar rs" style="width:11.95%"></div>
+    <div class="bar py" style="width:89.00%"></div>
+  </div>
+  <div class="right">
+    <div><span class="spd">7.45×</span><span class="spdw">faster</span></div>
+    <div class="times">rsmanim <span class="num">0.57 s</span> · Manim <span class="num">4.23 s</span></div>
+  </div>
+</div><div class="row">
+  <div><div class="scene">graph</div><div class="frames">74 frames</div></div>
+  <div class="barcell">
+    <div class="guide" style="left:25%"></div><div class="guide" style="left:50%"></div>
+    <div class="guide" style="left:75%"></div><div class="guide" style="left:100%"></div>
+    <div class="bar rs" style="width:10.20%"></div>
+    <div class="bar py" style="width:100.00%"></div>
+  </div>
+  <div class="right">
+    <div><span class="spd">9.81×</span><span class="spdw">faster</span></div>
+    <div class="times">rsmanim <span class="num">0.48 s</span> · Manim <span class="num">4.75 s</span></div>
+  </div>
+</div><div class="row">
+  <div><div class="scene">orbit</div><div class="frames">72 frames</div></div>
+  <div class="barcell">
+    <div class="guide" style="left:25%"></div><div class="guide" style="left:50%"></div>
+    <div class="guide" style="left:75%"></div><div class="guide" style="left:100%"></div>
+    <div class="bar rs" style="width:10.70%"></div>
+    <div class="bar py" style="width:83.76%"></div>
+  </div>
+  <div class="right">
+    <div><span class="spd">7.83×</span><span class="spdw">faster</span></div>
+    <div class="times">rsmanim <span class="num">0.51 s</span> · Manim <span class="num">3.98 s</span></div>
+  </div>
+</div><div class="row">
+  <div><div class="scene">square_to_circle</div><div class="frames">52 frames</div></div>
+  <div class="barcell">
+    <div class="guide" style="left:25%"></div><div class="guide" style="left:50%"></div>
+    <div class="guide" style="left:75%"></div><div class="guide" style="left:100%"></div>
+    <div class="bar rs" style="width:10.83%"></div>
+    <div class="bar py" style="width:90.41%"></div>
+  </div>
+  <div class="right">
+    <div><span class="spd">8.35×</span><span class="spdw">faster</span></div>
+    <div class="times">rsmanim <span class="num">0.51 s</span> · Manim <span class="num">4.30 s</span></div>
+  </div>
+</div>
+  <div class="tickrow"><div></div><div class="ticks"><span style="left:0%">0 s</span><span style="left:25%">1.19 s</span><span style="left:50%">2.38 s</span><span style="left:75%">3.56 s</span><span style="left:100%">4.75 s</span></div><div></div></div>
+</section><section>
+  <div class="sechead">
+    <div class="badge">MEDIUM</div>
+    <div class="secmeta">1280 × 720 @ 30 fps · 105–186 frames per scene</div>
+    <div class="secscale">bars scaled to this section's slowest render (7.50 s)</div>
+  </div>
+<div class="row">
+  <div><div class="scene">hello</div><div class="frames">186 frames</div></div>
+  <div class="barcell">
+    <div class="guide" style="left:25%"></div><div class="guide" style="left:50%"></div>
+    <div class="guide" style="left:75%"></div><div class="guide" style="left:100%"></div>
+    <div class="bar rs" style="width:17.97%"></div>
+    <div class="bar py" style="width:100.00%"></div>
+  </div>
+  <div class="right">
+    <div><span class="spd">5.57×</span><span class="spdw">faster</span></div>
+    <div class="times">rsmanim <span class="num">1.35 s</span> · Manim <span class="num">7.50 s</span></div>
+  </div>
+</div><div class="row">
+  <div><div class="scene">graph</div><div class="frames">147 frames</div></div>
+  <div class="barcell">
+    <div class="guide" style="left:25%"></div><div class="guide" style="left:50%"></div>
+    <div class="guide" style="left:75%"></div><div class="guide" style="left:100%"></div>
+    <div class="bar rs" style="width:13.90%"></div>
+    <div class="bar py" style="width:77.29%"></div>
+  </div>
+  <div class="right">
+    <div><span class="spd">5.56×</span><span class="spdw">faster</span></div>
+    <div class="times">rsmanim <span class="num">1.04 s</span> · Manim <span class="num">5.80 s</span></div>
+  </div>
+</div><div class="row">
+  <div><div class="scene">orbit</div><div class="frames">144 frames</div></div>
+  <div class="barcell">
+    <div class="guide" style="left:25%"></div><div class="guide" style="left:50%"></div>
+    <div class="guide" style="left:75%"></div><div class="guide" style="left:100%"></div>
+    <div class="bar rs" style="width:14.50%"></div>
+    <div class="bar py" style="width:77.86%"></div>
+  </div>
+  <div class="right">
+    <div><span class="spd">5.37×</span><span class="spdw">faster</span></div>
+    <div class="times">rsmanim <span class="num">1.09 s</span> · Manim <span class="num">5.84 s</span></div>
+  </div>
+</div><div class="row">
+  <div><div class="scene">square_to_circle</div><div class="frames">105 frames</div></div>
+  <div class="barcell">
+    <div class="guide" style="left:25%"></div><div class="guide" style="left:50%"></div>
+    <div class="guide" style="left:75%"></div><div class="guide" style="left:100%"></div>
+    <div class="bar rs" style="width:14.49%"></div>
+    <div class="bar py" style="width:69.16%"></div>
+  </div>
+  <div class="right">
+    <div><span class="spd">4.77×</span><span class="spdw">faster</span></div>
+    <div class="times">rsmanim <span class="num">1.09 s</span> · Manim <span class="num">5.19 s</span></div>
+  </div>
+</div>
+  <div class="tickrow"><div></div><div class="ticks"><span style="left:0%">0 s</span><span style="left:25%">1.87 s</span><span style="left:50%">3.75 s</span><span style="left:75%">5.62 s</span><span style="left:100%">7.50 s</span></div><div></div></div>
+</section><section>
+  <div class="sechead">
+    <div class="badge">HIGH</div>
+    <div class="secmeta">1920 × 1080 @ 60 fps · 210–372 frames per scene</div>
+    <div class="secscale">bars scaled to this section's slowest render (15.52 s)</div>
+  </div>
+<div class="row">
+  <div><div class="scene">hello</div><div class="frames">372 frames</div></div>
+  <div class="barcell">
+    <div class="guide" style="left:25%"></div><div class="guide" style="left:50%"></div>
+    <div class="guide" style="left:75%"></div><div class="guide" style="left:100%"></div>
+    <div class="bar rs" style="width:28.86%"></div>
+    <div class="bar py" style="width:100.00%"></div>
+  </div>
+  <div class="right">
+    <div><span class="spd">3.47×</span><span class="spdw">faster</span></div>
+    <div class="times">rsmanim <span class="num">4.48 s</span> · Manim <span class="num">15.52 s</span></div>
+  </div>
+</div><div class="row">
+  <div><div class="scene">graph</div><div class="frames">294 frames</div></div>
+  <div class="barcell">
+    <div class="guide" style="left:25%"></div><div class="guide" style="left:50%"></div>
+    <div class="guide" style="left:75%"></div><div class="guide" style="left:100%"></div>
+    <div class="bar rs" style="width:21.34%"></div>
+    <div class="bar py" style="width:77.57%"></div>
+  </div>
+  <div class="right">
+    <div><span class="spd">3.64×</span><span class="spdw">faster</span></div>
+    <div class="times">rsmanim <span class="num">3.31 s</span> · Manim <span class="num">12.04 s</span></div>
+  </div>
+</div><div class="row">
+  <div><div class="scene">orbit</div><div class="frames">288 frames</div></div>
+  <div class="barcell">
+    <div class="guide" style="left:25%"></div><div class="guide" style="left:50%"></div>
+    <div class="guide" style="left:75%"></div><div class="guide" style="left:100%"></div>
+    <div class="bar rs" style="width:21.64%"></div>
+    <div class="bar py" style="width:80.47%"></div>
+  </div>
+  <div class="right">
+    <div><span class="spd">3.72×</span><span class="spdw">faster</span></div>
+    <div class="times">rsmanim <span class="num">3.36 s</span> · Manim <span class="num">12.49 s</span></div>
+  </div>
+</div><div class="row">
+  <div><div class="scene">square_to_circle</div><div class="frames">210 frames</div></div>
+  <div class="barcell">
+    <div class="guide" style="left:25%"></div><div class="guide" style="left:50%"></div>
+    <div class="guide" style="left:75%"></div><div class="guide" style="left:100%"></div>
+    <div class="bar rs" style="width:17.65%"></div>
+    <div class="bar py" style="width:76.15%"></div>
+  </div>
+  <div class="right">
+    <div><span class="spd">4.31×</span><span class="spdw">faster</span></div>
+    <div class="times">rsmanim <span class="num">2.74 s</span> · Manim <span class="num">11.82 s</span></div>
+  </div>
+</div>
+  <div class="tickrow"><div></div><div class="ticks"><span style="left:0%">0 s</span><span style="left:25%">3.88 s</span><span style="left:50%">7.76 s</span><span style="left:75%">11.64 s</span><span style="left:100%">15.52 s</span></div><div></div></div>
+</section>
+</div>
+</body></html>

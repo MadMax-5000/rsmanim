@@ -1,0 +1,44 @@
+<!doctype html>
+<html><head><meta charset="utf-8"><title>rsmanim benchmark summary</title>
+<style>
+@font-face{font-family:"Inter";src:url("../fonts/Inter.woff2") format("woff2");font-weight:400 800;font-style:normal;font-display:block}
+@font-face{font-family:"Space Grotesk";src:url("../fonts/SpaceGrotesk.woff2") format("woff2");font-weight:500 700;font-style:normal;font-display:block}
+*{margin:0;padding:0;box-sizing:border-box}
+html,body{background:transparent}
+body{width:2400px;font-family:"Inter",sans-serif;color:#EDF2F7;-webkit-font-smoothing:antialiased;text-rendering:geometricPrecision}
+.num{font-family:"Space Grotesk","Inter",sans-serif;font-variant-numeric:tabular-nums}
+
+.card{width:2400px;padding:42px 56px 32px;border-radius:36px;border:2px solid #1B2634;
+  background:radial-gradient(1100px 560px at 8% -20%,rgba(255,90,31,.17),transparent 62%),
+             radial-gradient(1100px 620px at 96% 130%,rgba(88,196,221,.10),transparent 60%),#0B1017}
+.top{display:flex;justify-content:space-between;align-items:center}
+.eyebrow{display:flex;align-items:center;gap:14px;font-weight:700;font-size:25px;letter-spacing:.12em;color:#9CAAB9}
+.dot{width:14px;height:14px;border-radius:50%;background:#FF5A1F;display:inline-block}
+.meta{font-weight:500;font-size:23px;color:#5E6C7B}
+.kpis{display:grid;grid-template-columns:repeat(4,1fr);margin-top:28px}
+.kpi{padding:0 40px;border-left:2px solid #1A2532}
+.kpi:first-child{border-left:none;padding-left:0}
+.kpi .num{font-weight:700;font-size:128px;line-height:.95;letter-spacing:-2px;color:#FF6A2B}
+.kpi .label{font-weight:700;font-size:35px;margin-top:16px;color:#F3F7FB;letter-spacing:-.3px}
+.kpi .cap{font-weight:500;font-size:23px;margin-top:8px;color:#8A99A9;line-height:1.35}
+.foot{display:flex;justify-content:space-between;margin-top:30px;padding-top:20px;
+  border-top:2px solid #17212E;font-weight:500;font-size:22px;color:#5E6C7B}
+</style></head>
+<body>
+<div class="card">
+  <div class="top">
+    <div class="eyebrow"><span class="dot"></span>BENCHMARK · rsmanim 0.1.0 vs Manim Community 0.22.1</div>
+    <div class="meta">Windows 11 · Intel Core i5-1035G1 (4c / 8t) · 15.8 GB RAM · medians of 3 runs</div>
+  </div>
+  <div class="kpis">
+<div class="kpi"><div class="num">5.50×</div><div class="label">faster rendering</div><div class="cap">geometric mean over 12 scene × quality renders</div></div>
+<div class="kpi"><div class="num">33.6×</div><div class="label">less renderer memory</div><div class="cap">rsmanim core 6–17 MB vs 167–574 MB</div></div>
+<div class="kpi"><div class="num">132×</div><div class="label">faster cold start</div><div class="cap">17 ms vs 2,251 ms (rsmanim --version)</div></div>
+<div class="kpi"><div class="num">430×</div><div class="label">smaller install</div><div class="cap">0.71 MB binary vs 305.5 MB Python venv</div></div>
+  </div>
+  <div class="foot">
+    <span>4 scenes × 3 quality presets = 12 renders · MP4 encoding included on both sides</span>
+    <span>Renderer memory = rsmanim's own process; MP4 adds its ffmpeg child (see README)</span>
+  </div>
+</div>
+</body></html>

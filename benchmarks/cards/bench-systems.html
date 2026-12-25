@@ -1,0 +1,77 @@
+<!doctype html>
+<html><head><meta charset="utf-8"><title>rsmanim benchmark: footprint, startup, memory</title>
+<style>
+@font-face{font-family:"Inter";src:url("../fonts/Inter.woff2") format("woff2");font-weight:400 800;font-style:normal;font-display:block}
+@font-face{font-family:"Space Grotesk";src:url("../fonts/SpaceGrotesk.woff2") format("woff2");font-weight:500 700;font-style:normal;font-display:block}
+*{margin:0;padding:0;box-sizing:border-box}
+html,body{background:transparent}
+body{width:2400px;font-family:"Inter",sans-serif;color:#EDF2F7;-webkit-font-smoothing:antialiased;text-rendering:geometricPrecision}
+.num{font-family:"Space Grotesk","Inter",sans-serif;font-variant-numeric:tabular-nums}
+
+.grid{width:2400px;display:grid;grid-template-columns:repeat(3,1fr);gap:36px}
+.panel{padding:36px 40px 32px;border-radius:32px;border:2px solid #1B2634;display:flex;flex-direction:column;min-height:640px;
+  background:radial-gradient(560px 300px at 10% -10%,rgba(255,90,31,.12),transparent 60%),#0C1219}
+.panel.blue{background:radial-gradient(560px 300px at 10% -10%,rgba(88,196,221,.10),transparent 60%),#0C1219}
+.panel.gold{background:radial-gradient(560px 300px at 10% -10%,rgba(247,217,111,.09),transparent 60%),#0C1219}
+.eyebrow{font-weight:700;font-size:24px;letter-spacing:.13em;color:#8D9CAD;text-transform:uppercase}
+.bigrow{display:flex;align-items:flex-end;gap:22px;margin-top:22px}
+.bignum{font-family:"Space Grotesk","Inter",sans-serif;font-variant-numeric:tabular-nums;font-weight:700;
+  font-size:112px;line-height:.9;letter-spacing:-2px;color:#FF6A2B;white-space:nowrap}
+.bignum .unit{font-size:46px;font-weight:600;color:#FF9770;margin-left:8px;letter-spacing:0}
+.pill{font-family:"Space Grotesk","Inter",sans-serif;font-weight:700;font-size:33px;color:#FFD7C4;
+  background:#23140D;border:2px solid #6B341B;border-radius:999px;padding:7px 20px 9px;margin-bottom:8px;white-space:nowrap}
+.pill.blue{color:#C9F0FA;background:#0F2027;border-color:#235A6B}
+.pill.gold{color:#FBEDB8;background:#201C0E;border-color:#6A5A22}
+.sub{font-weight:500;font-size:25px;color:#93A2B2;margin-top:16px;line-height:1.38}
+.bars{margin-top:32px;display:flex;flex-direction:column;gap:26px}
+.barrow{display:grid;grid-template-columns:206px 1fr 134px;align-items:center;column-gap:16px}
+.barlabel{display:flex;align-items:center;gap:10px;font-weight:600;font-size:27px;color:#DCE6F0;white-space:nowrap}
+.sw{width:15px;height:15px;border-radius:5px;display:inline-block;flex:none}
+.sw.orange{background:#FF5A1F}
+.sw.blue{background:#58C4DD}
+.sw.blue-dim{background:#2E7484}
+.track{height:24px;border-radius:12px;background:#131B25;overflow:hidden}
+.fill{height:100%;border-radius:12px}
+.fill.orange{background:linear-gradient(90deg,#FF8A4C,#FF5A1F)}
+.fill.blue{background:linear-gradient(90deg,#7ED6EB,#3FA9C4)}
+.fill.blue-dim{background:linear-gradient(90deg,#3E8FA5,#2A6E83)}
+.barval{font-family:"Space Grotesk","Inter",sans-serif;font-variant-numeric:tabular-nums;font-weight:600;
+  font-size:32px;color:#EAF0F6;text-align:right;white-space:nowrap}
+.foot{margin-top:auto;padding-top:24px;border-top:2px solid #17212E;font-weight:500;font-size:22px;line-height:1.45;color:#71808F}
+.foot b{color:#A9B6C4;font-weight:600}
+</style></head>
+<body>
+<div class="grid">
+<div class="panel">
+  <div class="eyebrow">Install footprint</div>
+  <div class="bigrow"><div class="bignum">0.71<span class="unit">MB</span></div><div class="pill">430× smaller</div></div>
+  <div class="sub">rsmanim ships as one binary with one Rust crate (<span style="font-family:'Space Grotesk';white-space:nowrap">tiny-skia</span>).</div>
+  <div class="bars">
+    <div class="barrow"><div class="barlabel"><span class="sw orange"></span>rsmanim</div><div class="track"><div class="fill orange" style="width:0.23%;min-width:14px"></div></div><div class="barval">0.71 MB</div></div>
+    <div class="barrow"><div class="barlabel"><span class="sw blue"></span>Manim</div><div class="track"><div class="fill blue" style="width:100.00%;min-width:14px"></div></div><div class="barval">305.5 MB</div></div>
+  </div>
+  <div class="foot"><b>Manim:</b> 34 Python distributions in a 305.5 MB virtualenv, plus Python 3.12 and a native Cairo / Pango stack.</div>
+</div>
+<div class="panel blue">
+  <div class="eyebrow">Cold start · --version</div>
+  <div class="bigrow"><div class="bignum">17<span class="unit">ms</span></div><div class="pill blue">132× faster</div></div>
+  <div class="sub">rsmanim boots instantly — there is no interpreter, NumPy or Cairo to import.</div>
+  <div class="bars">
+    <div class="barrow"><div class="barlabel"><span class="sw orange"></span>rsmanim</div><div class="track"><div class="fill orange" style="width:0.73%;min-width:14px"></div></div><div class="barval">17 ms</div></div>
+    <div class="barrow"><div class="barlabel"><span class="sw blue"></span>Manim</div><div class="track"><div class="fill blue" style="width:96.89%;min-width:14px"></div></div><div class="barval">2,251 ms</div></div>
+    <div class="barrow"><div class="barlabel"><span class="sw blue-dim"></span>import manim</div><div class="track"><div class="fill blue-dim" style="width:100.00%;min-width:14px"></div></div><div class="barval">2,323 ms</div></div>
+  </div>
+  <div class="foot"><b>Median of 7 launches</b> (<span style="font-family:'Space Grotesk'">rsmanim --version</span> vs <span style="font-family:'Space Grotesk'">python -m manim --version</span>). Importing Manim alone takes 2,323 ms.</div>
+</div>
+<div class="panel gold">
+  <div class="eyebrow">Peak renderer memory</div>
+  <div class="bigrow"><div class="bignum">13<span class="unit">MB</span></div><div class="pill gold">43.1× less</div></div>
+  <div class="sub">rsmanim's own peak RSS at 1080p60 — and 6–17 MB across all 12 benchmark cells.</div>
+  <div class="bars">
+    <div class="barrow"><div class="barlabel"><span class="sw orange"></span>rsmanim</div><div class="track"><div class="fill orange" style="width:2.32%;min-width:14px"></div></div><div class="barval">13 MB</div></div>
+    <div class="barrow"><div class="barlabel"><span class="sw blue"></span>Manim</div><div class="track"><div class="fill blue" style="width:100.00%;min-width:14px"></div></div><div class="barval">569 MB</div></div>
+  </div>
+  <div class="foot"><b>Manim</b> runs its libav encoder in-process (167–574 MB across all cells). <b>rsmanim</b> pipes frames to an ffmpeg child, so its full process tree reaches 647–765 MB at 1080p60 while the core stays at 13 MB. PNG-frame output skips ffmpeg.</div>
+</div>
+</div>
+</body></html>

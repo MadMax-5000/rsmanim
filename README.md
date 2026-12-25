@@ -14,9 +14,11 @@ output. One ~0.7 MB executable, one dependency.
 
 ## Benchmark
 
-[![rsmanim benchmark summary card](assets/bench-summary.svg)](#benchmark)
+[![rsmanim benchmark summary card: 5.50× faster rendering, 33.6× less renderer memory, 132× faster cold start, 430× smaller install](assets/bench-summary.png)](#benchmark)
 
-[![Render wall time: rsmanim vs Manim](assets/bench-chart.svg)](#benchmark)
+[![Install footprint, cold start and peak renderer memory compared](assets/bench-systems.png)](#benchmark)
+
+[![Render wall time: rsmanim vs Manim Community](assets/bench-chart.png)](#benchmark)
 
 Measured on **Windows 11**, **Intel Core i5-1035G1** (4 cores / 8 threads), 15.8 GB RAM, against
 **Manim Community v0.22.1** (Python 3.12.10) — median of **3 timed runs** per cell. Both tools
@@ -380,8 +382,11 @@ uv pip install --python benchmarks/.venv/Scripts/python.exe manim psutil
 # 2. run the full matrix (4 scenes × 3 qualities × 2 tools × 3 runs)
 python benchmarks/run_bench.py --runs 3
 
-# 3. regenerate the SVG cards in assets/
-python benchmarks/make_cards.py
+# 3. regenerate the dashboard pages, then screenshot them at 2400 px wide into assets/
+python benchmarks/make_visuals.py
+python -m http.server 8734 --bind 127.0.0.1 --directory benchmarks
+# open http://127.0.0.1:8734/cards/bench-summary.html (and bench-systems, bench-chart)
+# with a headless browser at 2400 px width, full page, transparent background
 ```
 
 Raw numbers: [`benchmarks/results.json`](benchmarks/results.json). The Manim scenes are in
